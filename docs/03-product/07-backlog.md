@@ -7,6 +7,8 @@ updated: 2026-12-04
 
 # Backlog
 
+> **Từ viết tắt trong file:** **Backlog** = danh sách việc cần làm · **SP** = Sprint 1 tuần · **US** = User Story · **Điểm** = ước lượng công sức · **DoD** (Definition of Done) = điều kiện để story được coi là xong · **MoSCoW** = Must/Should/Could/Won't · **RICE** = công thức chấm ưu tiên · **CI** = kiểm tra tự động khi mở PR (Pull Request). Đầy đủ: [bảng thuật ngữ](../00-process/glossary.md).
+
 ## TL;DR
 - 6 sprint 1 tuần (SP-0…SP-5) cho 27 story, 112 điểm, năng lực giả định 20 điểm/sprint `[PROP]`.
 - Thứ tự theo phụ thuộc trong Roadmap: nền tảng + đăng nhập → Admin seed POI → sinh lịch AI → sửa, tạo lại → chia sẻ, khám phá → đánh giá, bình luận, đo NFR.
@@ -18,7 +20,7 @@ updated: 2026-12-04
 | Mục | Giá trị | Nguồn |
 |---|---|---|
 | Độ dài sprint | 1 tuần | [DEC: D8] |
-| Đội | 5 sinh viên + Claude Code | [DOC: prior-research §8] (phân vai Huy-PM, Linh-FE, Trọng-BE, Hưng-AI, Hiếu-QA) |
+| Đội | 5 sinh viên + Claude Code | [DOC: prior-research §8] (PM, Frontend, Backend, AI/Tích hợp, Kiểm thử) |
 | Năng lực/sprint | 20 điểm | `[PROP]`; sửa theo velocity thật sau SP-0 |
 | Ngày bắt đầu SP-0 | `[TBD]` | Chưa có lịch đồ án mới (`07-roadmap.md`) |
 | Hạn MVP | `[TBD]` | G-1, hạn bảo vệ đồ án chưa có |

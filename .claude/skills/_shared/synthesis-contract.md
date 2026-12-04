@@ -72,4 +72,6 @@ Phát hiện mâu thuẫn:
 
 - Front matter theo `docs/00-process/conventions.md`; trường `sources` liệt kê đúng các file nguồn đã dùng.
 - Mỗi file có **TL;DR** ở đầu và **Bàn giao** ở cuối, nói rõ giai đoạn sau dùng phần nào.
+- Ngay dưới tiêu đề, một dòng **"Từ viết tắt trong file"** giải nghĩa ngắn các từ viết tắt và mã chính của file. Từ viết tắt mới phải được thêm vào `docs/00-process/glossary.md` trong cùng lần sửa.
+- Không ghi họ tên thành viên nhóm trong tài liệu đầu ra; dùng vai trò (PM, Frontend, Backend…).
 - Khi sửa, giữ nguyên các ID đã cấp; chỉ thêm ID mới hoặc gạch ID cũ kèm lý do.

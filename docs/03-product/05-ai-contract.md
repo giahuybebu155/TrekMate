@@ -7,6 +7,8 @@ updated: 2026-12-04
 
 # AI Contract – Gemini
 
+> **Từ viết tắt trong file:** **AI** = Gemini của Google · **POI** = địa điểm · **SDK** = thư viện gọi dịch vụ · **JSON Schema** = khuôn dữ liệu bắt AI trả đúng cấu trúc · **Zod** = thư viện kiểm dữ liệu · **p95** = 95% lần chạy nhanh hơn số này · **V1–V8** = bước kiểm tra phía server · **T1–T12** = ca kiểm thử. Đầy đủ: [bảng thuật ngữ](../00-process/glossary.md).
+
 ## TL;DR
 - Hai tác vụ: `generate-trip` (sinh cả chuyến, cũng dùng cho tạo lại cả chuyến) và `regenerate-day` (tạo lại một ngày).
 - Gemini chỉ **chọn và xếp** POI từ danh sách ứng viên lấy trong Firestore; server **xác minh** mọi `poiId`, tự gán `verified`, tự tính tiền [DEC: D4] [DEC: D5].

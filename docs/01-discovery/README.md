@@ -2,6 +2,8 @@
 
 Tài liệu trong thư mục này được tạo và cập nhật bằng skill `trekmate-discovery` (`.claude/skills/trekmate-discovery/`). Giai đoạn 2 (Design) và Giai đoạn 3 (Requirements) đọc các file chủ đề dưới đây.
 
+Từ viết tắt và mã (PS, JTBD, MVP, Snn…) được giải nghĩa trong [bảng thuật ngữ](../00-process/glossary.md).
+
 ## Cách chạy
 
 Trong Cursor hoặc Claude Code, tại thư mục repo:

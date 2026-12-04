@@ -1,5 +1,5 @@
 ---
-source: Trao đổi với Product Owner (Phạm Mai Gia Huy) trong chat với Claude
+source: Trao đổi với Product Owner trong chat với Claude
 kind: stakeholder-account
 period: 14/11/2026 – 16/11/2026
 note: Ghi lại câu trả lời của PO. Câu trả lời nào trở thành quyết định đã duyệt thì được ghi thêm vào docs/00-process/decision-log.md.

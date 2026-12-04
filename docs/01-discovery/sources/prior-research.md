@@ -107,7 +107,7 @@ Mở lịch trình hôm nay → xem điểm tiếp theo → “Dẫn đường�
 
 - **Ngân sách hạ tầng ≈ 0đ:** dùng hạn mức miễn phí của Firebase (gói Blaze vì cần Cloud Functions), Gemini và Google Maps; chỉ trả tiền tên miền (300.000đ/năm). → Phải có **cache, rate limit và budget alert** (R2, R6).
 - **Gemini API key và Maps server key không bao giờ nằm ở client.** Mọi lời gọi Gemini/Places phía server đi qua Cloud Functions (R7).
-- **Đội ngũ:** 5 sinh viên + AI coding agent (Claude Code). Mỗi module có “chủ sở hữu” theo phân công gốc (Huy-PM, Linh-FE, Trọng-BE, Hưng-AI, Hiếu-QA).
+- **Đội ngũ:** 5 sinh viên + AI coding agent (Claude Code). Mỗi module có “chủ sở hữu” theo phân công gốc (PM, Frontend, Backend, AI/Tích hợp, Kiểm thử).
 - **Giả định cần kiểm chứng:**
   - A1: Người dùng chấp nhận chờ 10–15 giây cho lịch trình AI nếu có hiển thị tiến trình.
   - A2: 150–300 POI cho 5–8 điểm đến phổ biến là đủ cho demo MVP.
