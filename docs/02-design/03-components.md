@@ -163,7 +163,7 @@ updated: 2026-12-04
 - **Biến thể:**
   - `owner` (S07): xem, viết, xoá mọi bình luận.
   - `viewer` (S10, đã đăng nhập): xem, viết, xoá bình luận của mình.
-  - `guest` (S10, chưa đăng nhập): xem; thay ô nhập bằng nút secondary "Đăng nhập để bình luận" (giả định A-4, DG-1).
+  - `guest` (S10, chưa đăng nhập): xem; thay ô nhập bằng nút secondary "Đăng nhập để bình luận" [DEC: D-comment].
 - **Trạng thái:** empty "Chưa có bình luận nào. Hãy là người đầu tiên." · loading 3 dòng skeleton · lỗi gửi "Không gửi được bình luận. Vui lòng thử lại." (giữ nội dung trong ô) · validation rỗng hoặc > 500 ký tự (BR-08) · stale: link bị tắt trong lúc xem → "Chuyến đi này không còn được chia sẻ."
 - **Truy cập:** danh sách là `ul`; bình luận mới được thông báo bằng `aria-live="polite"`.
 

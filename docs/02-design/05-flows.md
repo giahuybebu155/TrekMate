@@ -167,7 +167,7 @@ flowchart TD
   E -->|Xoá: người viết hoặc chủ chuyến| F[Xác nhận → biến mất]
 ```
 
-**Quy tắc:** phải đăng nhập mới viết (giả định A-4, DG-1); ai xem được chuyến thì đọc được bình luận (BR-08). Gửi lỗi giữ nội dung trong ô.
+**Quy tắc:** phải đăng nhập mới viết [DEC: D-comment]; ai xem được chuyến thì đọc được bình luận (BR-08). Gửi lỗi giữ nội dung trong ô.
 
 ## FL9: Viết / sửa đánh giá
 S04 → "Viết đánh giá" → chưa đăng nhập: S02 rồi quay lại → C-ReviewSheet chọn sao + nhận xét 10–1.000 ký tự → "Gửi đánh giá" → toast "Đã gửi đánh giá", điểm trung bình cập nhật · Đã có đánh giá: nút thành "Sửa đánh giá", menu ⋯ có "Xoá" (xác nhận) · Lỗi gửi: giữ nội dung + "Thử lại".

@@ -13,7 +13,7 @@ updated: 2026-12-04
 - 21 màn hình: **17 MVP** (S01–S10, S13, A01–A05, X01) và 4 Sau MVP (S11, S12, S14, A06). Giữ nguyên ID của bản nháp 14/11.
 - So với bản nháp: **S04 đánh giá** và **S10 trang chia sẻ** vào MVP [DEC: D0.3 (sửa)] [DEC: D-MVP-slice]; **khối bình luận** thêm vào S07 và S10; **bản đồ** trong S07, S04 chuyển Sau MVP (M8); bỏ "Nhân bản" và "Sao chép vào tài khoản" khỏi MVP.
 - Mọi màn MVP có chữ nguyên văn cho tiêu đề, nút chính, empty và lỗi. Các chỗ `[chữ: chờ GĐ2]` trong user story GĐ3 có chữ ở đây.
-- Bình luận dùng giả định A-4: phải đăng nhập mới viết (DG-1 vẫn chờ PO).
+- Bình luận: chỉ người đã đăng nhập mới viết [DEC: D-comment], PO chốt 04/12/2026 (trả lời DG-1, G-6).
 
 ## Tổng quan
 
