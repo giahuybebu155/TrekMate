@@ -7,6 +7,8 @@ updated: 2026-12-04
 
 # User Stories
 
+> **Từ viết tắt trong file:** **US** (User Story) = một việc nhỏ có giá trị cho người dùng, viết "Là…, tôi muốn…, để…" · **AC** (Acceptance Criteria) = tiêu chí chấp nhận, viết Given/When/Then (Cho trước/Khi/Thì) · **EP** = Epic, nhóm story theo module · **SP** = Sprint 1 tuần · **Điểm** = ước lượng công sức 1/2/3/5/8 · **DoR** = điều kiện để story được làm · **Rules** = Security Rules, luật phân quyền Firestore. Đầy đủ: [bảng thuật ngữ](../00-process/glossary.md).
+
 ## TL;DR
 - 27 story trong 9 epic (EP-0 nền tảng + 8 epic theo module), tổng 112 điểm `[PROP]`.
 - Mọi FR MVP có ít nhất một story; mọi màn MVP trong `prior-screens.md` có story. Màn hình đều là `⚠ màn hình tạm` cho tới khi GĐ2 có đầu ra (PG-2).

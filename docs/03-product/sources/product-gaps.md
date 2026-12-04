@@ -6,6 +6,8 @@ note: Hàng đợi câu hỏi duy nhất của Giai đoạn 3. Chỉ ghi câu h�
 
 # Product Gaps
 
+> **PG-n** = câu hỏi của Giai đoạn 3 chờ PO (Product Owner) trả lời · **R-n** = lỗi báo lại cho giai đoạn trước · **DEC** = quyết định đã ghi trong decision-log. Đầy đủ: [bảng thuật ngữ](../../00-process/glossary.md).
+
 ## Đang chờ trả lời
 
 PG-1 và PG-3 đã trả lời ngày 04/12/2026 (xem "Đã trả lời"). PG-2 vẫn chờ: tạm dùng màn hình từ `prior-screens.md`.

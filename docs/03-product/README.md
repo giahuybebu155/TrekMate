@@ -2,6 +2,8 @@
 
 Tài liệu trong thư mục này được tạo và cập nhật bằng skill `trekmate-product` (`.claude/skills/trekmate-product/`). Đầu vào là **đầu ra** của Giai đoạn 1 (`docs/01-discovery/`) và Giai đoạn 2 (`docs/02-design/`). Agent code ở Giai đoạn 4 đọc các file dưới đây và làm theo từng user story.
 
+Từ viết tắt (FR, US, AC, PG…) được giải nghĩa trong [bảng thuật ngữ](../00-process/glossary.md).
+
 ## Cách chạy
 
 Trong Claude Code, tại thư mục repo:

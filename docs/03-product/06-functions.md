@@ -7,6 +7,8 @@ updated: 2026-12-04
 
 # Cloud Functions
 
+> **Từ viết tắt trong file:** **Cloud Functions** = code chạy trên máy chủ Firebase · **callable** = function app gọi trực tiếp · **trigger** = function tự chạy khi dữ liệu đổi · **scheduled** = chạy theo lịch · **HTTPS** = function trả trang web · **OG** (Open Graph) = thẻ xem trước khi dán link vào Zalo/Messenger · **claim** = nhãn trên tài khoản. Đầy đủ: [bảng thuật ngữ](../00-process/glossary.md).
+
 ## TL;DR
 - 13 function: 6 callable cho người dùng, 3 callable cho Admin, 1 HTTP cho thẻ xem trước, 3 trigger Firestore và 1 lịch chạy định kỳ.
 - Client đọc/ghi thẳng Firestore qua Rules cho việc đơn giản (hồ sơ, POI do Admin nhập, sửa lịch, đánh giá). Function chỉ dùng khi cần secret, API ngoài, trường chỉ server ghi, hoặc truy cập công khai có kiểm soát.

@@ -7,6 +7,8 @@ updated: 2026-12-04
 
 # PRD – TrekMate MVP
 
+> **Từ viết tắt trong file:** **PRD** (Product Requirements Document) = tài liệu yêu cầu sản phẩm · **MVP** = bản sản phẩm nhỏ nhất làm trước · **FR** = yêu cầu chức năng · **NFR** = yêu cầu phi chức năng (tốc độ, bảo mật, chi phí) · **BR** = quy tắc nghiệp vụ · **KPI** = chỉ số đo kết quả · **JTBD** = việc người dùng cần làm · **POI** = địa điểm · **PG-n** = câu hỏi chờ PO (Product Owner) · `[DEC]` quyết định đã duyệt, `[PROP]` đề xuất, `[INF]` suy luận. Đầy đủ: [bảng thuật ngữ](../00-process/glossary.md).
+
 ## TL;DR
 - MVP cho P1 (nhóm bạn), P2 (tiết kiệm), P3 (cuối tuần): tạo lịch AI **chỉ từ POI đã kiểm duyệt**, xem chi phí/người, sửa, lưu, chia sẻ link chỉ xem, đánh giá địa điểm, bình luận dưới chuyến; Admin quản lý POI và người dùng.
 - 28 FR MVP (1 Could), 13 BR, 13 NFR. Mọi FR truy về `F-Mn-nn` của `06-journey-features.md`.

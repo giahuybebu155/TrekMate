@@ -7,6 +7,8 @@ updated: 2026-12-04
 
 # Data Model
 
+> **Từ viết tắt trong file:** **Firestore** = cơ sở dữ liệu Firebase (collection chứa document) · **Rules** = Security Rules, luật ai được đọc/ghi · **claim** = nhãn trên tài khoản (`admin`, `locked`) · **Server** = Cloud Functions · **TTL** = dữ liệu tự xoá khi hết hạn · **Vnd** = số tiền nguyên VNĐ · **POI** = địa điểm. Đầy đủ: [bảng thuật ngữ](../00-process/glossary.md).
+
 ## TL;DR
 - 10 collection Firestore: `users`, `destinations`, `pois` (+ `reviews`), `trips` (+ `comments`), `shares`, `aiUsage`, `aiCache`, `aiLogs`, `auditLogs`.
 - Lịch trình nhúng trong document `trips` (tối đa 7 ngày × 8 điểm), đủ nhỏ so với giới hạn 1 MiB/document và cho phép lưu cả chuyến một lần (FR-21).

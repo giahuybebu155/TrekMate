@@ -7,6 +7,8 @@ updated: 2026-12-04
 
 # Use Cases
 
+> **Từ viết tắt trong file:** **UC** (Use Case) = kịch bản người dùng làm một việc với hệ thống, gồm luồng chính, luồng thay thế, ngoại lệ · **FR** = yêu cầu chức năng · **BR** = quy tắc nghiệp vụ · **EX-…** = ngoại lệ dùng chung · **Snn / Ann** = màn hình người dùng / quản trị · **⚠ tạm** = màn hình lấy từ bản nháp cũ, chờ Giai đoạn 2. Đầy đủ: [bảng thuật ngữ](../00-process/glossary.md).
+
 ## TL;DR
 - 11 use case cho MVP, dựng từ luồng F1–F7 trong `prior-ux-flows.md` (⚠ luồng tạm, PG-2) và hành trình J1–J3.
 - UC-02 (tạo chuyến bằng AI) là luồng trái tim, có đủ luồng thay thế và ngoại lệ; UC-07, UC-08 chưa có luồng GĐ2 nên dựng từ J1, J2.

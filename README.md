@@ -32,10 +32,12 @@ React + Vite + TypeScript · TailwindCSS + shadcn/ui · Firebase (Authentication
 
 ## Nhóm phát triển
 
-| Thành viên | Vai trò |
+Nhóm 5 sinh viên, chia theo vai trò:
+
+| Vai trò | Phụ trách |
 |---|---|
-| Phạm Mai Gia Huy | Project Manager / Product Owner |
-| Nguyễn Danh Linh | Frontend / UI-UX |
-| Nguyễn Đức Trọng | Backend / Database (Firebase) |
-| Phạm Viết Hưng | AI / Integration (Gemini, Maps) |
-| Phan Văn Nhật Hiếu | Testing / Documentation |
+| Project Manager / Product Owner | Kế hoạch, yêu cầu, duyệt tài liệu |
+| Frontend / UI-UX | Giao diện React, thiết kế |
+| Backend / Database (Firebase) | Firestore, Security Rules, Cloud Functions |
+| AI / Integration (Gemini, Maps) | Tích hợp Gemini và Google Maps |
+| Testing / Documentation | Kiểm thử, tài liệu |

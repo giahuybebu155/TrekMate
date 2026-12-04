@@ -2,6 +2,8 @@
 
 Tài liệu trong thư mục này được tạo và cập nhật bằng skill `trekmate-design` (`.claude/skills/trekmate-design/`). Đầu vào là kết quả Giai đoạn 1 trong `docs/01-discovery/`. Giai đoạn 3 (Requirements) và agent code đọc các file dưới đây.
 
+Từ viết tắt và mã (PS, JTBD, MVP, Snn…) được giải nghĩa trong [bảng thuật ngữ](../00-process/glossary.md).
+
 ## Cách chạy
 
 Trong Claude Code, tại thư mục repo:

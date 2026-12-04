@@ -54,6 +54,7 @@ ID đã cấp không dùng lại cho thứ khác. Bỏ một mục thì gạch �
 ## Định dạng
 
 - Tiếng Việt, giữ thuật ngữ tiếng Anh chuẩn (Persona, MVP, Job…).
+- **Từ viết tắt:** mọi từ viết tắt và mã phải có trong [`glossary.md`](glossary.md). Mỗi file chủ đề có một dòng "Từ viết tắt trong file" ngay dưới tiêu đề, giải nghĩa ngắn các từ chính của file đó. Thêm từ mới vào `glossary.md` trước khi dùng.
 - Tiền `1.250.000 ₫`, ngày `dd/mm/yyyy`, giờ `08:30`.
 - Đầu file có **TL;DR** tối đa 5 dòng. Cuối file có **Bàn giao**: giai đoạn sau dùng phần nào.
 - Ưu tiên bảng và gạch đầu dòng hơn đoạn văn dài.

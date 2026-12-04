@@ -141,42 +141,42 @@ Con người
 Nhóm có 05 thành viên. Bảng 1.2 là bản tóm tắt phân công, phần chi tiết của từng người nằm ở mục 1.4.1.1 đến 1.4.1.5. 
 Bảng 1.2. Tổng hợp phân công nhân sự
 Thành viên | Vai trò | Số công việc | Khối lượng (giờ) | Người-ngày
-Phạm Mai Gia Huy – 23IT.B081 | Project Manager (Trưởng dự án) | 34 | 299,2 | 37,40
-Nguyễn Danh Linh – 23IT.B116 | Frontend / UI-UX Developer | 23 | 227,3 | 28,41
-Nguyễn Đức Trọng – 23IT.B234 | Backend / Database Developer | 33 | 326,1 | 40,76
-Phạm Viết Hưng – 23IT.B087 | AI / Integration Developer | 23 | 261,2 | 32,65
-Phan Văn Nhật Hiếu – 24IT.B045 | Testing / Documentation | 14 | 243,4 | 30,43
+Trưởng dự án | Project Manager (Trưởng dự án) | 34 | 299,2 | 37,40
+Thành viên Frontend | Frontend / UI-UX Developer | 23 | 227,3 | 28,41
+Thành viên Backend | Backend / Database Developer | 33 | 326,1 | 40,76
+Thành viên AI/Tích hợp | AI / Integration Developer | 23 | 261,2 | 32,65
+Thành viên Kiểm thử | Testing / Documentation | 14 | 243,4 | 30,43
 Tổng |  | 127 | 1.357,2 | 169,65
-1.4.1.1 Phạm Mai Gia Huy – 23IT.B081
-Họ tên – MSSV | Phạm Mai Gia Huy – 23IT.B081
+1.4.1.1 Trưởng dự án
+Thành viên | Trưởng dự án
 Vai trò | Project Manager (Trưởng dự án)
 Công nghệ / kỹ năng | •  Quản lý dự án, lập kế hoạch và theo dõi tiến độ •  Viết đặc tả yêu cầu (SRS), phân tích nghiệp vụ •  Quản lý rủi ro, quản lý thay đổi phạm vi •  Git/GitHub, Trello
 Module phụ trách | Điều phối toàn bộ 11 module; trực tiếp phụ trách đặc tả yêu cầu (SRS) và tài liệu quản trị dự án.
 Nhiệm vụ | •  Xây dựng kế hoạch, giao việc, theo sát tiến độ và báo cáo giảng viên mỗi tuần. •  Thu thập, phân tích, đặc tả yêu cầu và khoanh vùng phạm vi 11 module. •  Kiểm soát rủi ro, thay đổi phạm vi và đánh giá mức đóng góp của các thành viên. •  Rút bài học kinh nghiệm và hoàn thiện báo cáo đồ án.
 Khối lượng ước lượng | 34 công việc, 299,2 giờ (37,40 người-ngày)
-1.4.1.2 Nguyễn Danh Linh – 23IT.B116
-Họ tên – MSSV | Nguyễn Danh Linh – 23IT.B116
+1.4.1.2 Thành viên Frontend
+Thành viên | Thành viên Frontend
 Vai trò | Frontend / UI-UX Developer
 Công nghệ / kỹ năng | •  React, TailwindCSS, JavaScript •  Thiết kế giao diện trên Figma •  Responsive design, kéo thả, hiển thị dữ liệu
 Module phụ trách | M2 Khám phá địa điểm; M4 Đánh giá địa điểm; M7 Quản lý lịch trình đã lưu; giao diện của M5 (trang quản trị), M6, M9, M11.
 Nhiệm vụ | •  Chọn phong cách và bảng màu; thiết kế khoảng 15–18 màn hình bằng Figma. •  Dựng bố cục chung và trang quản trị cho Admin. •  Lập trình các màn hình tìm kiếm, chi tiết địa điểm, đánh giá, lịch sử chuyến đi và sửa lịch trình. •  Soạn slide và kịch bản demo cho buổi bảo vệ.
 Khối lượng ước lượng | 23 công việc, 227,3 giờ (28,41 người-ngày)
-1.4.1.3 Nguyễn Đức Trọng – 23IT.B234
-Họ tên – MSSV | Nguyễn Đức Trọng – 23IT.B234
+1.4.1.3 Thành viên Backend
+Thành viên | Thành viên Backend
 Vai trò | Backend / Database Developer
 Công nghệ / kỹ năng | •  Firebase Authentication, Cloud Firestore, Security Rules •  Cloud Functions (Node.js) •  Thiết kế cơ sở dữ liệu NoSQL, phân quyền
 Module phụ trách | M1 Tài khoản & Phân quyền; M5 Quản trị địa điểm (phần dữ liệu); M6 Quản lý chi phí (thuật toán ước tính); M11 Thông báo (gửi tự động); lưu kế hoạch của M3.
 Nhiệm vụ | •  Khởi tạo Firebase, tạo tài khoản SuperAdmin và quy định quyền theo vai trò. •  Thiết kế cấu trúc Firestore cùng Security Rules. •  Lập trình đăng ký, cập nhật hồ sơ, khóa/mở khóa tài khoản, quản lý địa điểm, tính chi phí và gửi thông báo. •  Đưa bản production lên chạy; quản lý phiên bản và cấu hình các môi trường.
 Khối lượng ước lượng | 33 công việc, 326,1 giờ (40,76 người-ngày)
-1.4.1.4 Phạm Viết Hưng – 23IT.B087
-Họ tên – MSSV | Phạm Viết Hưng – 23IT.B087
+1.4.1.4 Thành viên AI/Tích hợp
+Thành viên | Thành viên AI/Tích hợp
 Vai trò | AI / Integration Developer
 Công nghệ / kỹ năng | •  Gemini API, thiết kế prompt, xử lý kết quả JSON •  Google Maps Platform (Maps, Places, Directions) •  Tích hợp API ngoài, Geolocation
 Module phụ trách | M3 Lập kế hoạch bằng AI; M8 Bản đồ & Điều hướng; M9 Gợi ý khách sạn, nhà hàng & dịch vụ; M10 Chia sẻ lịch trình; theo dõi sự kiện của M11.
 Nhiệm vụ | •  Thiết kế kiến trúc và luồng kết nối với AI. •  Kết nối Gemini để sinh lịch trình, xử lý lỗi và giới hạn của API. •  Gắn bản đồ, tính tuyến đường và dẫn đường theo vị trí thực. •  Làm phần gợi ý dịch vụ, chia sẻ mạng xã hội và theo dõi sự kiện liên quan chuyến đi.
 Khối lượng ước lượng | 23 công việc, 261,2 giờ (32,65 người-ngày)
-1.4.1.5 Phan Văn Nhật Hiếu – 24IT.B045
-Họ tên – MSSV | Phan Văn Nhật Hiếu – 24IT.B045
+1.4.1.5 Thành viên Kiểm thử
+Thành viên | Thành viên Kiểm thử
 Vai trò | Testing / Documentation
 Công nghệ / kỹ năng | •  Viết test plan, test case, unit test •  Kiểm thử tích hợp và end-to-end, kiểm tra hiệu năng, bảo mật cơ bản •  Soạn tài liệu kỹ thuật, báo cáo
 Module phụ trách | Kiểm thử cho cả 11 module (đơn vị, tích hợp, end-to-end); kiểm tra hiệu năng và bảo mật; tài liệu và bàn giao.
@@ -203,11 +203,11 @@ Tổng kinh phí dự án là 45.156.687 VNĐ (khoảng 45,2 triệu đồng). C
 Bảng 1.4. Tổng hợp kinh phí dự án
 Khoản mục | Tỷ lệ | Chi phí dự kiến (VNĐ)
 A. Chi phí nhân sự (quy đổi theo khối lượng giờ)
-Phạm Mai Gia Huy (Project Manager) | 23,2% | 10.472.583
-Nguyễn Danh Linh (Frontend / UI-UX Developer) | 15,1% | 6.818.500
-Nguyễn Đức Trọng (Backend / Database Developer) | 21,7% | 9.782.500
-Phạm Viết Hưng (AI / Integration Developer) | 17,4% | 7.835.750
-Phan Văn Nhật Hiếu (Testing / Documentation) | 12,9% | 5.842.200
+Trưởng dự án (Project Manager) | 23,2% | 10.472.583
+Thành viên Frontend (Frontend / UI-UX Developer) | 15,1% | 6.818.500
+Thành viên Backend (Backend / Database Developer) | 21,7% | 9.782.500
+Thành viên AI/Tích hợp (AI / Integration Developer) | 17,4% | 7.835.750
+Thành viên Kiểm thử (Testing / Documentation) | 12,9% | 5.842.200
 Cộng A – Nhân sự | 90,2% | 40.751.533
 B. Cơ sở vật chất và dịch vụ (Bảng 1.3)
 Cộng B – Cơ sở vật chất và dịch vụ | 0,7% | 300.000
@@ -230,8 +230,8 @@ Nhận diện và quản lý các bên liên quan là yếu tố then chốt gi�
 A. Nhóm Nội bộ Dự án (Internal Stakeholders)
 Bên liên quan | Vai trò & Trách nhiệm chính | Mức độ ảnh hưởng / Quan tâm
 Giảng viên hướng dẫn (ThS. Võ Văn Lường) | Định hướng về mặt chuyên môn và phương pháp luận quản trị dự án. Duyệt và phê duyệt các cột mốc quan trọng (SRS, System Design, Demo). Đánh giá chất lượng sản phẩm và tiến độ hoàn thành của nhóm. | Cao / Cao
-Trưởng dự án (Project Manager) (Phạm Mai Gia Huy) | Lập kế hoạch, phân công công việc và theo dõi tiến độ trong suốt 9 tuần. Quản lý rủi ro, ngân sách và giải quyết các vấn đề phát sinh trong nhóm. Làm đầu mối giao tiếp chính với Giảng viên hướng dẫn. | Cao / Cao
-Nhóm Phát triển (Dev / QA / UI-UX) (Nguyễn Danh Linh, Nguyễn Đức Trọng, Phan Văn Nhật Hiếu, Phạm Viết Hưng) | UI/UX & Frontend:  Thiết kế giao diện trên Figma, lập trình giao diện web bằng React và TailwindCSS. Backend & AI / Integration:  Thiết kế cơ sở dữ liệu Firestore, Security Rules, Cloud Functions; tích hợp Gemini API và Google Maps Platform. Testing / Documentation:  Xây dựng test case, kiểm thử chức năng, tích hợp, hiệu năng và viết tài liệu. | Cao / Cao
+Trưởng dự án (Project Manager) | Lập kế hoạch, phân công công việc và theo dõi tiến độ trong suốt 9 tuần. Quản lý rủi ro, ngân sách và giải quyết các vấn đề phát sinh trong nhóm. Làm đầu mối giao tiếp chính với Giảng viên hướng dẫn. | Cao / Cao
+Nhóm Phát triển (Dev / QA / UI-UX) (Thành viên Frontend, Thành viên Backend, Thành viên Kiểm thử, Thành viên AI/Tích hợp) | UI/UX & Frontend:  Thiết kế giao diện trên Figma, lập trình giao diện web bằng React và TailwindCSS. Backend & AI / Integration:  Thiết kế cơ sở dữ liệu Firestore, Security Rules, Cloud Functions; tích hợp Gemini API và Google Maps Platform. Testing / Documentation:  Xây dựng test case, kiểm thử chức năng, tích hợp, hiệu năng và viết tài liệu. | Cao / Cao
 B. Nhóm Người dùng & Khách hàng (External Stakeholders - Users)
 Bên liên quan | Vai trò & Nhu cầu thực tế | Mức độ ảnh hưởng / Quan tâm
 Khách du lịch tự túc (Travelers) | Đối tượng:  Cá nhân, nhóm bạn, gia đình trẻ có nhu cầu đi du lịch tự chủ. Nhu cầu:  Tạo lịch trình nhanh bằng AI, tối ưu  quãng đường đi lại, quản lý ngân sách minh bạch và chia sẻ kế hoạch với bạn đồng hành. Đóng góp:  Cung cấp phản hồi (Feedback) ở giai đoạn thử nghiệm (Testing) để cải thiện UI/UX và logic của AI. | Trung bình / Cao
@@ -274,21 +274,21 @@ Giai đoạn | Thời gian | Nội dung công việc | Sản phẩm đầu ra
 Các rủi ro được nhận diện trong nhánh 5.3 Risk Management của WBS (5.3.1 Nhận diện rủi ro, 5.3.2 Đánh giá và xếp hạng, 5.3.3 Kế hoạch ứng phó) và được cập nhật trạng thái tại ngày 09/10/2026. Mức độ ảnh hưởng và xác suất được đánh giá theo ba mức: Cao, Trung bình, Thấp.
 Bảng 4.11. Bảng quản lý rủi ro của dự án TrekMate
 Mã | Rủi ro | Mức độ | Xác suất | Biện pháp ứng phó | Người phụ trách | Tình trạng 09/10
-R1 | AI trả kết quả sai lệch hoặc không phù hợp (5.3.1.1) | Cao | Trung bình | Ràng buộc prompt trả về JSON theo mẫu; kiểm tra dữ liệu trước khi hiển thị; cho người dùng yêu cầu tạo lại | Phạm Viết Hưng | Đã xảy ra ở giai đoạn phát triển, đã xử lý
-R2 | Quá tải hoặc vượt giới hạn Gemini API (5.3.1.2) | Cao | Trung bình | Lưu tạm kết quả, giới hạn số lần gọi, thử lại có độ trễ; dùng quỹ dự phòng nếu phải chuyển gói trả phí | Phạm Viết Hưng | Đang theo dõi
-R3 | Trễ tiến độ do phụ thuộc giữa các  thành viên (5.3.1.3) | Trung bình | Cao | Họp tiến độ hằng tuần; điều chuyển việc cho thành  viên rảnh; giữ mốc cuối mỗi giai đoạn | Phạm Mai Gia Huy | Đang xảy ra ở giai đoạn kiểm  thử, đang điều chỉnh
-R4 | Số lỗi phát hiện khi kiểm thử nhiều hơn dự kiến | Cao | Cao | Ưu tiên sửa lỗi mức cao; unit test song song từ giai đoạn phát triển; code review chéo | Nguyễn Đức Trọng | Đang xảy ra (3.2.5.5 kéo dài 1 ngày)
-R5 | Thay đổi phạm vi chức năng | Trung bình | Trung bình | Mọi thay đổi ghi nhận và phê duyệt theo quy trình 5.1.1; chỉ nhận thay đổi nhỏ sau mốc M2 | Phạm Mai Gia Huy | Chưa xảy ra
-R6 | Vượt hạn mức miễn phí của Firebase hoặc Google Maps | Trung bình | Thấp | Theo dõi lượng sử dụng; đặt cảnh báo ngân sách trên Google Cloud | Nguyễn Đức Trọng | Chưa xảy ra
-R7 | Lộ dữ liệu do cấu hình Security Rules chưa chặt | Cao | Thấp | Kiểm tra quyền theo vai trò; kiểm tra bảo mật cơ bản (5.2.3.2) trước phát hành | Phan Văn Nhật Hiếu | Chưa đến thời điểm kiểm tra
-R8 | Thành viên vắng mặt do ốm hoặc lịch thi | Trung bình | Trung bình | Mỗi module có người nắm thay; tài liệu và mã nguồn lưu trên GitHub | Phạm Mai Gia Huy | Chưa xảy ra
+R1 | AI trả kết quả sai lệch hoặc không phù hợp (5.3.1.1) | Cao | Trung bình | Ràng buộc prompt trả về JSON theo mẫu; kiểm tra dữ liệu trước khi hiển thị; cho người dùng yêu cầu tạo lại | Thành viên AI/Tích hợp | Đã xảy ra ở giai đoạn phát triển, đã xử lý
+R2 | Quá tải hoặc vượt giới hạn Gemini API (5.3.1.2) | Cao | Trung bình | Lưu tạm kết quả, giới hạn số lần gọi, thử lại có độ trễ; dùng quỹ dự phòng nếu phải chuyển gói trả phí | Thành viên AI/Tích hợp | Đang theo dõi
+R3 | Trễ tiến độ do phụ thuộc giữa các  thành viên (5.3.1.3) | Trung bình | Cao | Họp tiến độ hằng tuần; điều chuyển việc cho thành  viên rảnh; giữ mốc cuối mỗi giai đoạn | Trưởng dự án | Đang xảy ra ở giai đoạn kiểm  thử, đang điều chỉnh
+R4 | Số lỗi phát hiện khi kiểm thử nhiều hơn dự kiến | Cao | Cao | Ưu tiên sửa lỗi mức cao; unit test song song từ giai đoạn phát triển; code review chéo | Thành viên Backend | Đang xảy ra (3.2.5.5 kéo dài 1 ngày)
+R5 | Thay đổi phạm vi chức năng | Trung bình | Trung bình | Mọi thay đổi ghi nhận và phê duyệt theo quy trình 5.1.1; chỉ nhận thay đổi nhỏ sau mốc M2 | Trưởng dự án | Chưa xảy ra
+R6 | Vượt hạn mức miễn phí của Firebase hoặc Google Maps | Trung bình | Thấp | Theo dõi lượng sử dụng; đặt cảnh báo ngân sách trên Google Cloud | Thành viên Backend | Chưa xảy ra
+R7 | Lộ dữ liệu do cấu hình Security Rules chưa chặt | Cao | Thấp | Kiểm tra quyền theo vai trò; kiểm tra bảo mật cơ bản (5.2.3.2) trước phát hành | Thành viên Kiểm thử | Chưa đến thời điểm kiểm tra
+R8 | Thành viên vắng mặt do ốm hoặc lịch thi | Trung bình | Trung bình | Mỗi module có người nắm thay; tài liệu và mã nguồn lưu trên GitHub | Trưởng dự án | Chưa xảy ra
 Hai rủi ro đã xảy ra (R1 và R4) là nguyên nhân trực tiếp của chi phí vượt ở nhánh Execute & Monitor. Rủi ro R3 đang xảy ra ở giai đoạn kiểm thử và được xử lý bằng việc điều chuyển nhân lực như trình bày ở mục 4.5 và 4.8. Các rủi ro còn lại chưa xảy ra và tiếp tục được theo dõi trong các buổi họp tiến độ hằng tuần.
 
 ## Mục 5.2–5.3 – Hạn chế và hướng phát triển
 
 5.2 Hạn chế
 Bên cạnh các kết quả đạt được, dự án vẫn còn một số hạn chế:
-Phân công công việc chưa đồng đều. Một số thành viên bị dồn việc vào cùng một giai đoạn: Phạm Mai Gia Huy phải làm tới 195% công suất ở giai đoạn khởi tạo và lập kế hoạch, Phan Văn Nhật Hiếu tới 155% ở giai đoạn kiểm thử, do toàn bộ việc kiểm thử giao cho một người.
+Phân công công việc chưa đồng đều. Một số thành viên bị dồn việc vào cùng một giai đoạn: Trưởng dự án phải làm tới 195% công suất ở giai đoạn khởi tạo và lập kế hoạch, Thành viên Kiểm thử tới 155% ở giai đoạn kiểm thử, do toàn bộ việc kiểm thử giao cho một người.
 Ước lượng thời gian còn lạc quan. Lịch dự án dùng giá trị WA nên thời gian dự trữ mỏng. Một số công việc vượt ước lượng đáng kể, như tích hợp Gemini AI (vượt 25%) và thiết kế giao diện trên Figma (vượt 15%), làm dự án chậm nhẹ ở giai đoạn kiểm thử.
 Phương pháp Delphi chỉ thực hiện một vòng. Nhóm chưa tổ chức các vòng thảo luận tiếp theo để thu hẹp chênh lệch giữa ước lượng của các thành viên.
 Số liệu theo dõi tiến độ ở Chương 4 là số liệu giả lập, dùng để minh họa việc điều hành bằng MS Project, chưa phải số đo từ quá trình thực hiện thực tế.
