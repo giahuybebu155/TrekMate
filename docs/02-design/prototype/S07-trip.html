@@ -88,7 +88,7 @@ else {
       P.$('#lk', box).innerHTML = on ? `<input class="input" readonly value="${url}" aria-label="Link chia sẻ">
         <div class="row"><button class="btn btn--secondary" id="cp">Sao chép link</button><button class="btn btn--primary" id="ws">${P.icon('share', 'ico--sm')}Chia sẻ</button></div>` : '';
       const cp = P.$('#cp', box); if (cp) cp.onclick = copy;
-      const ws = P.$('#ws', box); if (ws) ws.onclick = () => (navigator.share ? navigator.share({ title: T.title, url }).catch(() => {}) : copy());
+      const ws = P.$('#ws', box); if (ws) ws.onclick = () => (navigator.share ? navigator.share({ title: T.title, url }).catch(copy) : copy());
     };
     P.$('#sw', box).onchange = (e) => { on = e.target.checked; draw(); P.toast(on ? 'Đã bật link chia sẻ' : 'Đã tắt link. Link cũ không còn dùng được.'); };
     draw();
