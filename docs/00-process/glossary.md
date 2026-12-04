@@ -37,6 +37,7 @@ Giải nghĩa mọi từ viết tắt và mã dùng trong `docs/` và trong các
 | `[DEC]` | Decision | Quyết định đã ghi trong `decision-log.md` |
 | `[TBD]` | To Be Determined | Chưa có, cần tìm thêm |
 | ⚠ tạm | — | Màn hình hoặc luồng lấy từ bản nháp thiết kế cũ, chờ Giai đoạn 2 |
+| `T-n` | Team | Mục GĐ2 mượn từ repo tài liệu của nhóm, liệt kê trong `02-design/sources/team-design-notes.md` |
 
 ## 3. Mã định danh
 
@@ -81,6 +82,12 @@ Giải nghĩa mọi từ viết tắt và mã dùng trong `docs/` và trong các
 | Zod | — | Thư viện TypeScript kiểm dữ liệu có đúng cấu trúc không |
 | TS | TypeScript | JavaScript có kiểu dữ liệu |
 | UI, UX | User Interface, User Experience | Giao diện; trải nghiệm người dùng |
+| CTA | Call To Action | Nút hành động chính của màn hình; mỗi màn tối đa một nút CTA màu vàng |
+| Skeleton | — | Khối xám giữ chỗ đúng hình nội dung trong lúc tải |
+| Bottom sheet (sheet) | — | Hộp thoại trượt lên từ đáy màn hình điện thoại |
+| CSS | Cascading Style Sheets | Ngôn ngữ định kiểu trang web; token được xuất thành biến CSS |
+| HSL | Hue, Saturation, Lightness | Cách ghi màu theo sắc, độ bão hoà, độ sáng (quy ước của shadcn/ui) |
+| px | pixel | Điểm ảnh, đơn vị kích thước giao diện |
 | FE, BE | Frontend, Backend | Phần chạy trên trình duyệt; phần chạy trên máy chủ |
 | CRUD | Create, Read, Update, Delete | Tạo, xem, sửa, xoá |
 | Firestore | Cloud Firestore | Cơ sở dữ liệu của Firebase; dữ liệu chia thành collection và document |

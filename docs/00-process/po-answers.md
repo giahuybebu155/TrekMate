@@ -1,7 +1,7 @@
 ---
 source: Trao đổi với Product Owner trong chat với Claude
 kind: stakeholder-account
-period: 14/11/2026 – 16/11/2026
+period: 14/11/2026 – 04/12/2026
 note: Ghi lại câu trả lời của PO. Câu trả lời nào trở thành quyết định đã duyệt thì được ghi thêm vào docs/00-process/decision-log.md.
 ---
 
@@ -34,3 +34,4 @@ note: Ghi lại câu trả lời của PO. Câu trả lời nào trở thành qu
 | 16/11/2026 | Giai đoạn 2 | Prototype là file HTML/React trong repo; elicitation và synthesis-contract dùng chung cho mọi giai đoạn; bản nháp design cũ đưa vào sources. |
 | 04/12/2026 | PG-1: giữ lát cắt chi phí/người và link chia sẻ trong MVP? | Đồng ý giữ cả hai trong MVP và ghi vào decision-log (trả lời "oke" cho đề xuất). |
 | 04/12/2026 | PG-3: 10 lượt AI/ngày, tạo lại một ngày tính 1 lượt? | Đồng ý (trả lời "OK" cho đề xuất). |
+| 04/12/2026 | Chạy GĐ2: có tận dụng design của repo nhóm F5 không? | Dùng bản nháp `prior-*` của repo này làm gốc, chỉ mượn có chọn lọc phần quy tắc (trạng thái, DoR/DoD màn hình, nguyên tắc UX) từ repo nhóm; không lấy token, danh sách màn hình hay ID của repo nhóm. |

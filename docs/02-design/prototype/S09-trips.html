@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chuyến đi của tôi (S09) · Prototype TrekMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js"></script>
+</head>
+<body>
+<main id="main" class="page stack">
+  <h1 class="t-h1">Chuyến đi của tôi</h1>
+  <div class="tabs" role="tablist" aria-label="Lọc chuyến đi">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Sắp tới</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Đã qua</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Bản nháp</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" class="grid grid--2 grid--3"></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" class="grid grid--2 grid--3" hidden></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" class="grid grid--2 grid--3" hidden></div>
+  <a class="btn btn--accent btn--block" href="S05-trip-new.html" style="max-width:320px">Tạo chuyến đi</a>
+</main>
+<script>
+P.chrome({ active: 'trips', states: ['default', 'loading', 'empty', 'error', 'offline'] });
+P.oneAccent();
+P.tabs(P.$('.tabs'));
+const s = P.state();
+const card = (title, dates, status, href) => `<a class="card card--flush" href="${href}"><div class="ph">[Ảnh điểm đến, 4:3]</div>
+  <div class="stack-sm" style="padding:var(--space-4)"><div class="row between"><h2 class="t-h3">${title}</h2>${status ? `<span class="badge badge--status">${status}</span>` : ''}</div>
+  <p class="t-body muted num">${dates}</p><p class="num t-label">≈ ${P.vnd(P.perPerson())}/người</p></div></a>`;
+const fill = (id, html, emptyText, btn) => {
+  P.$('#' + id).innerHTML = s === 'loading' ? P.skeleton(3) : s === 'error' ? P.error('Không tải được chuyến đi.')
+    : s === 'empty' ? P.empty(emptyText, btn, 'S05-trip-new.html') : html;
+};
+fill('p1', card('[Hội An cuối năm]', '[21–23/12/2026] · 3 ngày · 5 người', 'Đang chia sẻ', 'S07-trip.html?status=saved&link=on'), 'Bạn chưa có chuyến đi nào.', 'Tạo chuyến đi đầu tiên');
+fill('p2', card('[Đà Lạt tháng 10]', '[10–11/10/2026] · 2 ngày · 2 người', '', 'S07-trip.html?status=saved'), 'Chưa có chuyến nào đã đi.');
+fill('p3', card('[Sa Pa thử]', '[05–07/01/2027] · 3 ngày · 4 người', 'Bản nháp', 'S07-trip.html?status=draft'), 'Không có bản nháp. Bản nháp chưa mở trong 7 ngày sẽ tự xoá.');
+if (P.param('toast') === 'deleted') P.toast('Đã xoá chuyến đi');
+</script>
+</body>
+</html>

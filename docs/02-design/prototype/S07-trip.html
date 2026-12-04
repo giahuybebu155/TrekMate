@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chi tiết chuyến đi (S07) · Prototype TrekMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js"></script>
+</head>
+<body>
+<main id="main" class="page stack">
+  <div id="content" class="stack"></div>
+</main>
+<div class="actionbar" id="bar"></div>
+<script>
+P.chrome({ active: 'trips', states: ['default', 'loading', 'error', 'empty', 'offline', 'quota-out', 'regen-error', '403', '404'] });
+const s = P.state(), T = P.trip, c = P.$('#content');
+const saved = () => T.status === 'saved';
+const home = (h) => h.replace('?state=default', 'S01-home.html');
+if (s === 'loading') c.innerHTML = P.skeleton(1) + P.skeleton(3, 'line') + P.skeleton(3);
+else if (s === 'error') c.innerHTML = P.error('Không tải được chuyến đi.');
+else if (s === '403') c.innerHTML = home(P.error('Bạn không có quyền truy cập trang này', 'Hãy đăng nhập bằng tài khoản có quyền, hoặc quay lại trang chủ.', 'Về trang chủ'));
+else if (s === '404') c.innerHTML = home(P.error('Không tìm thấy trang', 'Trang bạn tìm có thể đã bị xoá hoặc đổi địa chỉ.', 'Về trang chủ'));
+else {
+  c.innerHTML = `
+  <section class="card card--flush"><div class="ph ph--hero ph--banner"><div class="stack-sm" style="padding:var(--space-4)">
+    <p class="t-caption">[Ảnh điểm đến ${T.dest}]</p>
+    <div class="row between" style="flex-wrap:nowrap"><h1 class="t-h1">${T.title}</h1>
+      <button class="icon-btn" style="color:inherit" aria-label="Thêm thao tác" id="more">${P.icon('more')}</button></div>
+    <p class="t-body num">${T.dates} · ${T.days} ngày · ${T.people} người · ${T.budget}</p>
+    <span class="badge badge--status" id="st">${saved() ? 'Đã lưu' : 'Bản nháp'}</span>
+  </div></div></section>
+  <p class="ainotice">${P.icon('sparkles')}<span>Lịch trình do AI đề xuất. Hãy kiểm tra giờ mở cửa trước khi đi.</span></p>
+  <p id="q" class="quota"></p>
+  <div class="tabs tabs--mobile-only" role="tablist" aria-label="Nội dung chuyến đi">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Lịch trình</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Chi phí</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Bình luận (${s === 'empty' ? 0 : T.comments.length})</button>
+  </div>
+  <div class="split">
+    <div role="tabpanel" id="p1" aria-labelledby="t1"></div>
+    <div class="side stack">
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden></div>
+    </div>
+  </div>`;
+  P.tabs(P.$('.tabs'));
+  const out = s === 'quota-out';
+  if (out) { P.$('#q').className = 'quota quota--out'; P.$('#q').textContent = 'Bạn đã dùng hết 10 lượt hôm nay. Lượt mới có lúc 00:00.'; }
+  P.renderDays(P.$('#p1'), { onRegen: async (i, redraw, el) => {
+    if (out) return P.toast('Bạn đã dùng hết 10 lượt hôm nay.');
+    const ok = await P.confirm({ title: `Tạo lại Ngày ${i + 1}?`, body: 'Lịch của ngày này sẽ được thay bằng gợi ý mới. Các ngày khác giữ nguyên. Dùng 1 lượt AI.', ok: 'Tạo lại' });
+    if (!ok) return;
+    const list = P.$('.items', el); const old = list.innerHTML;
+    list.innerHTML = P.skeleton(3); list.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      list.setAttribute('aria-busy', 'false');
+      if (s === 'regen-error') { list.innerHTML = old; P.toast('Không tạo lại được. Lịch cũ vẫn được giữ.'); }
+      else { redraw(); P.toast(`Đã tạo lại Ngày ${i + 1}`); }
+    }, 1800);
+  } });
+  if (out) P.$$('[data-regen]').forEach((b) => b.setAttribute('aria-disabled', 'true'));
+  P.renderCost(P.$('#p2'));
+  P.renderComments(P.$('#p3'), 'owner');
+  P.$('#more').onclick = () => {
+    const { box, close } = P.sheet(`<h2 class="t-h2">Thao tác</h2>
+      <button class="btn btn--secondary btn--block" data-a="regen">${P.icon('refresh', 'ico--sm')}Tạo lại cả chuyến</button>
+      <button class="btn btn--ghost btn--block" style="color:var(--destructive)" data-a="del">Xoá chuyến đi</button>
+      <button class="btn btn--ghost btn--block" data-close>Đóng</button>`, { label: 'Thao tác' });
+    P.$('[data-a=regen]', box).onclick = async () => { close(); if (await P.confirm({ title: 'Tạo lại cả chuyến?', body: 'Toàn bộ lịch sẽ được thay mới. Tên chuyến, link chia sẻ và bình luận giữ nguyên. Dùng 1 lượt AI.', ok: 'Tạo lại' })) location.href = 'S06-generating.html'; };
+    P.$('[data-a=del]', box).onclick = async () => { close(); if (await P.confirm({ title: 'Xoá chuyến đi này?', body: 'Lịch, bình luận và link chia sẻ sẽ bị xoá. Không thể hoàn tác.', ok: 'Xoá', destructive: true })) location.href = 'S09-trips.html?toast=deleted'; };
+  };
+  const bar = P.$('#bar');
+  const openShare = () => {
+    let on = P.param('link') === 'on';
+    const url = location.href.split('S07-trip.html')[0] + 'S10-share.html';
+    const { box } = P.sheet(`<h2 class="t-h2">Chia sẻ chuyến đi</h2>
+      <label class="row between t-label"><span>Cho phép xem bằng link</span><input type="checkbox" role="switch" id="sw" ${on ? 'checked' : ''} style="width:44px;height:24px"></label>
+      <div id="lk" class="stack-sm"></div>
+      <p class="t-caption muted">Ai có link đều xem được lịch và bình luận. Tắt bất cứ lúc nào.</p>
+      <button class="btn btn--ghost" data-close>Đóng</button>`, { label: 'Chia sẻ chuyến đi' });
+    const copy = () => { if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {}); P.toast('Đã sao chép link'); };
+    const draw = () => {
+      P.$('#lk', box).innerHTML = on ? `<input class="input" readonly value="${url}" aria-label="Link chia sẻ">
+        <div class="row"><button class="btn btn--secondary" id="cp">Sao chép link</button><button class="btn btn--primary" id="ws">${P.icon('share', 'ico--sm')}Chia sẻ</button></div>` : '';
+      const cp = P.$('#cp', box); if (cp) cp.onclick = copy;
+      const ws = P.$('#ws', box); if (ws) ws.onclick = () => (navigator.share ? navigator.share({ title: T.title, url }).catch(() => {}) : copy());
+    };
+    P.$('#sw', box).onchange = (e) => { on = e.target.checked; draw(); P.toast(on ? 'Đã bật link chia sẻ' : 'Đã tắt link. Link cũ không còn dùng được.'); };
+    draw();
+  };
+  const drawBar = () => {
+    bar.innerHTML = `<a class="btn btn--secondary" href="S08-trip-edit.html">Chỉnh sửa</a>` + (saved()
+      ? `<button class="btn btn--primary" id="share">${P.icon('share', 'ico--sm')}Chia sẻ</button>`
+      : `<button class="btn btn--accent" id="save" ${s === 'offline' ? 'disabled' : ''}>Lưu chuyến đi</button>`);
+    if (!saved()) P.oneAccent();
+    const sv = P.$('#save'); if (sv) sv.onclick = () => { T.status = 'saved'; P.$('#st').textContent = 'Đã lưu'; P.toast('Đã lưu chuyến đi'); drawBar(); };
+    const sh = P.$('#share'); if (sh) sh.onclick = openShare;
+  };
+  drawBar();
+  if (P.param('toast') === 'edited') P.toast('Đã lưu thay đổi');
+}
+</script>
+</body>
+</html>

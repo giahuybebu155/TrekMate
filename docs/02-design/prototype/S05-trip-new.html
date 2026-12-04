@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tạo chuyến đi (S05) · Prototype TrekMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js"></script>
+</head>
+<body>
+<main id="main" class="page page--reading stack">
+  <h1 class="t-h1">Tạo chuyến đi</h1>
+  <div id="stepi"></div>
+  <div class="alert alert--error" id="loaderr" role="alert" hidden>Không tải được dữ liệu. Vui lòng thử lại. <a href="?state=default">Thử lại</a></div>
+  <form id="f" class="stack" novalidate>
+    <fieldset data-step="1" class="stack">
+      <legend class="sr-only">Điểm đến và thời gian</legend>
+      <div class="field"><label for="dest">Điểm đến</label>
+        <select id="dest" class="input" aria-describedby="dest-e"><option value="">Chọn điểm đến</option><option>[Hội An]</option><option>[Đà Lạt]</option><option>[Sa Pa]</option></select>
+        <span class="field__error" id="dest-e" hidden></span></div>
+      <div class="grid grid--2">
+        <div class="field"><label for="d1">Ngày đi</label><input id="d1" type="date" class="input"></div>
+        <div class="field"><label for="d2">Ngày về</label><input id="d2" type="date" class="input" aria-describedby="d2-e"><span class="field__error" id="d2-e" hidden></span></div>
+      </div>
+      <div class="field"><span class="t-label" id="ppl-l">Số người</span>
+        <div class="stepper" role="group" aria-labelledby="ppl-l"><button type="button" class="icon-btn" aria-label="Giảm số người" data-p="-1">−</button><output id="ppl" class="num">2</output><button type="button" class="icon-btn" aria-label="Tăng số người" data-p="1">+</button></div>
+        <span class="field__hint">Từ 1 đến 20 người</span></div>
+    </fieldset>
+    <fieldset data-step="2" class="stack" hidden>
+      <legend class="sr-only">Ngân sách</legend>
+      <div class="field"><span class="t-label" id="bud-l">Mức ngân sách</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="bud-l"><button type="button" role="radio" aria-checked="false">Tiết kiệm</button><button type="button" role="radio" aria-checked="true">Trung bình</button><button type="button" role="radio" aria-checked="false">Cao cấp</button></div></div>
+      <div class="field"><label for="max">Ngân sách tối đa mỗi người (không bắt buộc)</label><input id="max" class="input num" inputmode="numeric" step="50000" placeholder="Ví dụ 1.500.000"></div>
+    </fieldset>
+    <fieldset data-step="3" class="stack" hidden>
+      <legend class="sr-only">Sở thích và nhịp độ</legend>
+      <div class="field"><span class="t-label" id="pref-l">Sở thích (chọn ít nhất một)</span>
+        <div class="chips" role="group" aria-labelledby="pref-l" aria-describedby="pref-e"></div>
+        <span class="field__error" id="pref-e" hidden></span></div>
+      <div class="field"><span class="t-label" id="pace-l">Nhịp độ</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="pace-l"><button type="button" role="radio" aria-checked="false">Thư thả</button><button type="button" role="radio" aria-checked="true">Vừa phải</button><button type="button" role="radio" aria-checked="false">Dày đặc</button></div></div>
+      <div class="field"><span class="t-label" id="tr-l">Phương tiện chính</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="tr-l"><button type="button" role="radio" aria-checked="false">Đi bộ</button><button type="button" role="radio" aria-checked="true">Xe máy</button><button type="button" role="radio" aria-checked="false">Ô tô / taxi</button><button type="button" role="radio" aria-checked="false">Xe buýt</button></div></div>
+      <div class="field"><label for="note">Ghi chú thêm (không bắt buộc)</label><textarea id="note" class="input" rows="2" maxlength="300" placeholder="Có trẻ nhỏ, ăn chay…"></textarea></div>
+    </fieldset>
+    <fieldset data-step="4" class="stack" hidden>
+      <legend class="sr-only">Xác nhận</legend>
+      <div id="summary" class="stack"></div>
+      <p id="quota" class="quota"></p>
+    </fieldset>
+  </form>
+</main>
+<div class="actionbar"><button class="btn btn--ghost" id="back" type="button">Quay lại</button><button class="btn btn--primary" id="next" type="button" aria-describedby="quota">Tiếp tục</button></div>
+<script>
+P.chrome({ bottomnav: false, states: ['default', 'loading', 'error', 'offline', 'quota-low', 'quota-out', 'few-pois'] });
+P.$('.topbar__cta').hidden = true;
+const prefs = ['Nghỉ dưỡng', 'Khám phá', 'Ẩm thực', 'Văn hoá', 'Thiên nhiên', 'Check-in', 'Về đêm'];
+P.$('[aria-labelledby="pref-l"]').innerHTML = prefs.map((p) => `<button type="button" class="chip" aria-pressed="false">${p}</button>`).join('');
+P.$$('.segmented').forEach(P.radios); P.toggles(document);
+const s = P.state();
+if (s === 'error') { P.$('#loaderr').hidden = false; P.$('#f').hidden = true; }
+if (s === 'loading') P.$('#f').innerHTML = P.skeleton(3, 'line') + P.skeleton(1);
+const dv = P.param('dest'); if (dv) P.$('#dest').value = dv;
+const today = new Date(); const iso = (d) => d.toISOString().slice(0, 10);
+P.$('#d1').min = iso(today); P.$('#d1').value = iso(new Date(+today + 7 * 864e5));
+P.$('#d2').value = iso(new Date(+today + (6 + +(P.param('days', 3))) * 864e5));
+let ppl = 2; P.$$('[data-p]').forEach((b) => b.onclick = () => { ppl = Math.min(20, Math.max(1, ppl + +b.dataset.p)); P.$('#ppl').textContent = ppl; });
+let step = +P.param('step', 1);
+const names = ['Điểm đến & thời gian', 'Ngân sách', 'Sở thích & nhịp độ', 'Xác nhận'];
+const err = (id, m) => { const e = P.$('#' + id + '-e'); e.hidden = !m; e.textContent = m || ''; return !!m; };
+const vn = (v) => v.split('-').reverse().join('/');
+const used = s === 'quota-out' ? 10 : s === 'quota-low' ? 8 : 3;
+const draw = () => {
+  P.$$('[data-step]').forEach((f) => (f.hidden = +f.dataset.step !== step));
+  P.$('#stepi').innerHTML = `<p class="t-label" aria-live="polite">Bước ${step}/4 · ${names[step - 1]}</p>
+    <div class="row" style="flex-wrap:nowrap" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<span style="flex:1;height:4px;border-radius:var(--radius-full);background:var(${i <= step ? '--primary' : '--muted'})"></span>`).join('')}</div>`;
+  P.$('#back').style.visibility = step === 1 ? 'hidden' : 'visible';
+  const nx = P.$('#next');
+  if (step === 4) {
+    nx.className = 'btn btn--accent'; nx.textContent = 'Tạo lịch trình';
+    const left = 10 - used, q = P.$('#quota');
+    q.className = 'quota' + (left === 0 ? ' quota--out' : left <= 2 ? ' quota--low' : '');
+    q.textContent = left === 0 ? 'Bạn đã dùng hết 10 lượt hôm nay. Lượt mới có lúc 00:00.' : `Còn ${left}/10 lượt tạo hôm nay`;
+    nx.disabled = left === 0 || s === 'offline';
+    const picked = (sel) => P.$$(sel).filter((b) => b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent).join(', ');
+    P.$('#summary').innerHTML = [
+      ['Điểm đến & thời gian', `${P.$('#dest').value} · ${vn(P.$('#d1').value)} → ${vn(P.$('#d2').value)} · ${ppl} người`, 1],
+      ['Ngân sách', picked('[aria-labelledby="bud-l"] [role=radio]'), 2],
+      ['Sở thích & nhịp độ', `${picked('.chip')} · ${picked('[aria-labelledby="pace-l"] [role=radio]')} · ${picked('[aria-labelledby="tr-l"] [role=radio]')}`, 3],
+    ].map(([h, v, k]) => `<div class="card row between"><span class="stack-sm"><span class="t-label">${h}</span><span class="t-body muted">${v}</span></span><button type="button" class="btn btn--ghost btn--sm" data-go="${k}">Sửa</button></div>`).join('')
+      + (s === 'few-pois' ? `<p class="alert alert--error" role="alert">${P.$('#dest').value} chưa đủ địa điểm để tạo lịch 3 ngày. Thử ít ngày hơn hoặc chọn điểm đến khác.</p>` : '');
+    P.$$('[data-go]').forEach((b) => b.onclick = () => { step = +b.dataset.go; draw(); });
+  } else { nx.className = 'btn btn--primary'; nx.textContent = 'Tiếp tục'; nx.disabled = false; }
+};
+P.$('#back').onclick = () => { step = Math.max(1, step - 1); draw(); };
+P.$('#next').onclick = () => {
+  if (step === 1) {
+    const a = err('dest', P.$('#dest').value ? '' : 'Chọn điểm đến để tiếp tục.');
+    const n = (new Date(P.$('#d2').value) - new Date(P.$('#d1').value)) / 864e5 + 1;
+    const b = err('d2', n < 1 ? 'Ngày về phải từ ngày đi trở đi.' : n > 7 ? 'Chuyến đi tối đa 7 ngày.' : '');
+    if (a || b) return;
+  }
+  if (step === 3 && err('pref', P.$$('.chip[aria-pressed=true]').length ? '' : 'Chọn ít nhất một sở thích.')) return;
+  if (step === 4) { if (s !== 'few-pois') location.href = 'S06-generating.html'; return; }
+  step++; draw();
+};
+draw();
+</script>
+</body>
+</html>
