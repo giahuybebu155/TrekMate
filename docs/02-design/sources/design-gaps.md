@@ -8,9 +8,7 @@ note: Hàng đợi câu hỏi duy nhất của Giai đoạn 2. Chỉ ghi câu h�
 
 ## Đang chờ trả lời
 
-| # | Câu hỏi | Chủ đề bị ảnh hưởng | Vì sao quan trọng | Hỏi ngày |
-|---|---|---|---|---|
-| DG-2 | Tham chiếu thị giác (Wanderlog, Airbnb, Traveloka) và cảm giác của prototype có đúng ý PO không? | Direction, Tokens, Prototype | Nếu PO muốn khác (ví dụ nhiều ảnh hơn, ít thông tin hơn), đổi Direction rồi Tokens | 04/12/2026 |
+(không còn câu hỏi chờ)
 
 ## Đã trả lời
 
@@ -22,4 +20,6 @@ Nguyên văn: `docs/00-process/po-answers.md`.
 
 ## Đã được PO chấp nhận để trống
 
-(chưa có)
+| # | Nội dung | Lý do PO chấp nhận | Ngày |
+|---|---|---|---|
+| DG-2 | Duyệt cảm giác thị giác và tham chiếu (Wanderlog, Airbnb, Traveloka) qua prototype | PO chấp nhận V1, chưa thử prototype; ưu tiên hoàn thiện skill hơn kiểm thử đầu ra | 04/12/2026 |

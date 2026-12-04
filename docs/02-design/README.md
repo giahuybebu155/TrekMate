@@ -14,7 +14,7 @@ Trong Claude Code, tại thư mục repo:
 
 | Chủ đề | File | Trạng thái | Mức tin cậy chính | Khoảng trống lớn nhất |
 |---|---|---|---|---|
-| Direction | `01-direction.md` | draft | trung bình | Tham chiếu thị giác chưa duyệt với PO |
+| Direction | `01-direction.md` | draft | trung bình | DG-2: PO chấp nhận V1, chưa thử prototype |
 | Tokens | `DESIGN.md`, `design-tokens.json` | draft | cao | — |
 | Components | `03-components.md` | draft | trung bình | — |
 | Screens | `04-screens.md` | draft | trung bình | S03, S04, S13, Admin chưa có prototype |
@@ -41,4 +41,4 @@ Lưu ý: các bản nháp `prior-*` được viết trước khi MVP thêm M4 v�
 
 ## Lần chạy gần nhất
 
-04/12/2026: V1 cả 6 chủ đề. Gốc là `prior-*`; mượn quy tắc từ repo nhóm (`team-design-notes.md`). Việc tiếp theo: PO duyệt prototype, DG-2; chạy `trekmate-product` để thay màn hình tạm trong user story (PG-2, R-4).
+04/12/2026: V1 cả 6 chủ đề. Gốc là `prior-*`; mượn quy tắc từ repo nhóm (`team-design-notes.md`). Việc tiếp theo: PO chấp nhận V1 (DG-2), DG-1 đã chốt thành D-comment; chạy `trekmate-product` để thay màn hình tạm trong user story (PG-2, R-4).
