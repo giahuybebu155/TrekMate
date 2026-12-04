@@ -35,7 +35,21 @@ updated: 2026-11-16
 | Component | `C-<Tên>` | C-PoiCard |
 | Câu hỏi (gap) | `G-n` (GĐ1), `DG-n` (GĐ2) | DG-1 |
 
-ID đã cấp không dùng lại cho thứ khác. Bỏ một mục thì gạch đi (`~~…~~`) và ghi lý do. Giai đoạn 3 sẽ bổ sung loại ID của mình (FR, UC, US…) khi bắt đầu.
+## Mã định danh dùng ở Giai đoạn 3
+
+| Loại | Mẫu | Ví dụ |
+|---|---|---|
+| Yêu cầu chức năng / phi chức năng | `FR-nn` / `NFR-nn` | FR-07, NFR-03 |
+| Quy tắc nghiệp vụ | `BR-nn` | BR-02 |
+| Use case | `UC-nn` | UC-04 |
+| Epic / User story | `EP-Mn` / `US-nn` | EP-M3, US-12 |
+| Acceptance criterion | `AC-nn.m` | AC-12.3 |
+| Sprint | `SP-n` | SP-1 |
+| Câu hỏi (gap) | `PG-n` | PG-2 |
+
+Chi tiết (collection, kiểu dữ liệu, tên function, mã lỗi) xem `.claude/skills/trekmate-product/product-contract.md` §1.
+
+ID đã cấp không dùng lại cho thứ khác. Bỏ một mục thì gạch đi (`~~…~~`) và ghi lý do.
 
 ## Định dạng
 
