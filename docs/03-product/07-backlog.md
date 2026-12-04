@@ -10,7 +10,7 @@ updated: 2026-12-04
 ## TL;DR
 - 6 sprint 1 tuần (SP-0…SP-5) cho 27 story, 112 điểm, năng lực giả định 20 điểm/sprint `[PROP]`.
 - Thứ tự theo phụ thuộc trong Roadmap: nền tảng + đăng nhập → Admin seed POI → sinh lịch AI → sửa, tạo lại → chia sẻ, khám phá → đánh giá, bình luận, đo NFR.
-- Mọi sprint ở trạng thái **dự kiến**: phạm vi MVP chưa được PO duyệt (Discovery còn draft) và PG-1 còn mở.
+- Mọi sprint ở trạng thái **dự kiến**: Discovery còn draft và PG-2 (màn hình tạm) còn mở. PG-1, PG-3 đã chốt ngày 04/12/2026.
 - Rủi ro tiến độ lớn nhất: dữ liệu POI thật cho 8 điểm đến (R9) là việc nhập liệu của đội, chạy song song từ SP-1.
 
 ## 1. Giả định năng lực
@@ -119,7 +119,7 @@ flowchart LR
 
 ### SP-4: Chia sẻ và khám phá
 - **Mục tiêu sprint:** P1 gửi link vào Zalo, bạn mở không cần đăng nhập; P2 lọc điểm rẻ và thêm vào chuyến.
-- **Trạng thái:** dự kiến · ⚠ PG-1 (US-23, US-24)
+- **Trạng thái:** dự kiến · [DEC: D-MVP-slice]
 
 | US | Tên | Điểm | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|

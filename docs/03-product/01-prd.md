@@ -10,7 +10,7 @@ updated: 2026-12-04
 ## TL;DR
 - MVP cho P1 (nhóm bạn), P2 (tiết kiệm), P3 (cuối tuần): tạo lịch AI **chỉ từ POI đã kiểm duyệt**, xem chi phí/người, sửa, lưu, chia sẻ link chỉ xem, đánh giá địa điểm, bình luận dưới chuyến; Admin quản lý POI và người dùng.
 - 28 FR MVP (1 Could), 13 BR, 13 NFR. Mọi FR truy về `F-Mn-nn` của `06-journey-features.md`.
-- Hai lát cắt chi phí/người (FR-14) và link chia sẻ (FR-25, FR-26) có trong bản nháp Discovery nhưng `decision-log` chưa ghi chúng vào MVP: gắn `⚠ Chờ PO – PG-1`.
+- Hai lát cắt chi phí/người (FR-14) và link chia sẻ (FR-25, FR-26) thuộc MVP theo [DEC: D-MVP-slice] (PO duyệt 04/12/2026).
 - Đầu vào đều là `draft`; GĐ2 chưa có đầu ra nên mọi màn hình là `⚠ màn hình tạm` (PG-2). Mức tin cậy chung: **trung bình**.
 
 ## 1. Mục tiêu bản phát hành
@@ -33,8 +33,8 @@ updated: 2026-12-04
 | M4 Đánh giá | Đầy đủ | F-M4-01, 02 | [DEC: D0.3 (sửa)] |
 | M5 Quản trị POI | Đầy đủ | F-M5-01, 02 | [DEC: D0.3 (sửa)] [DEC: D4] |
 | M7 Lịch đã lưu | Đầy đủ + bình luận | F-M7-01, 02, 03 | Bình luận: [DEC: D0.3 (sửa)]; quyền theo A-4 (G-6) |
-| M6 Chi phí | Lát cắt F-M3-06 | Tổng + chi phí/người chia đều | ⚠ Chờ PO – PG-1. Cách tính đã chốt [DEC: Q1]; việc đưa vào MVP chỉ có trong bản nháp `06-journey-features.md` |
-| M10 Chia sẻ | Lát cắt F-M10-01 | Link chỉ xem + Web Share + OG | ⚠ Chờ PO – PG-1. Cách chia sẻ đã chốt [DEC: Q3]; `D0.3 (sửa)` xếp M10 sau MVP |
+| M6 Chi phí | Lát cắt F-M3-06 | Tổng + chi phí/người chia đều | [DEC: D-MVP-slice]; cách tính [DEC: Q1] |
+| M10 Chia sẻ | Lát cắt F-M10-01 | Link chỉ xem + Web Share + OG | [DEC: D-MVP-slice]; cách chia sẻ [DEC: Q3] |
 
 ### Ngoài phạm vi (Won't lần này)
 | Tính năng | Lý do |
@@ -77,7 +77,7 @@ Nền tảng: website responsive **mobile-first**, không app riêng [DEC: D7 (s
 | FR-11 | Cho phép tạo lại riêng một ngày, giữ nguyên các ngày khác, sau khi người dùng xác nhận ghi đè | F-M3-04 | Chủ chuyến | Should | MVP | [DOC: 06-journey-features J1] |
 | FR-12 | Cho phép tạo lại cả chuyến với cùng tiêu chí | F-M3-04 | Chủ chuyến | Should | MVP | [DOC: 06-journey-features] |
 | FR-13 | Lưu kết quả AI ngay thành chuyến `draft`; người dùng bấm "Lưu chuyến đi" để chuyển `saved` | F-M3-05 | Chủ chuyến | Must | MVP | [INF: from prior-ux-flows F1] |
-| FR-14 | Hiển thị tổng chi phí ước tính và chi phí/người chia đều, cập nhật mỗi khi lịch đổi | F-M3-06 | Chủ chuyến | Must | MVP ⚠ PG-1 | [DEC: Q1] |
+| FR-14 | Hiển thị tổng chi phí ước tính và chi phí/người chia đều, cập nhật mỗi khi lịch đổi | F-M3-06 | Chủ chuyến | Must | MVP | [DEC: Q1] [DEC: D-MVP-slice] |
 | FR-15 | Hiển thị danh sách đánh giá và điểm trung bình của POI | F-M4-01 | Khách | Should | MVP | [DEC: D0.3 (sửa)] |
 | FR-16 | Cho phép viết, sửa, xoá đánh giá của chính mình (1–5 sao + nhận xét), mỗi người một đánh giá cho một POI | F-M4-02 | Người dùng | Should | MVP | [DEC: D0.3 (sửa)] |
 | FR-17 | Cho phép Admin tạo, sửa, xoá, ẩn/hiện POI với trạng thái Nháp / Xuất bản / Ẩn | F-M5-01 | Admin | Must | MVP | [DEC: D4] |
@@ -88,8 +88,8 @@ Nền tảng: website responsive **mobile-first**, không app riêng [DEC: D7 (s
 | FR-22 | Cho phép thêm một POI từ trang chi tiết vào cuối một ngày của chuyến cùng điểm đến | F-M7-02, F-M2-02 | Người dùng | Should | MVP | [INF: from prior-ux-flows F3] |
 | FR-23 | Cho phép người dùng đã đăng nhập bình luận dưới chuyến mà họ xem được | F-M7-03 | Người dùng | Should | MVP | [DEC: D0.3 (sửa)]; quyền: A-4 (G-6) |
 | FR-24 | Cho phép người viết và chủ chuyến xoá bình luận | F-M7-03 | Người dùng, Chủ chuyến | Should | MVP | [PROP] |
-| FR-25 | Cho phép chủ chuyến bật/tắt link chỉ xem và chia sẻ bằng Web Share (điện thoại) hoặc sao chép link | F-M10-01 | Chủ chuyến | Must | MVP ⚠ PG-1 | [DEC: Q3] |
-| FR-26 | Mở link chỉ xem không cần đăng nhập; khi dán vào Zalo/Messenger hiện thẻ xem trước (OG) có tên chuyến, điểm đến, số ngày, chi phí/người | F-M10-01 | Khách | Must | MVP ⚠ PG-1 | [DEC: Q3] |
+| FR-25 | Cho phép chủ chuyến bật/tắt link chỉ xem và chia sẻ bằng Web Share (điện thoại) hoặc sao chép link | F-M10-01 | Chủ chuyến | Must | MVP | [DEC: Q3] [DEC: D-MVP-slice] |
+| FR-26 | Mở link chỉ xem không cần đăng nhập; khi dán vào Zalo/Messenger hiện thẻ xem trước (OG) có tên chuyến, điểm đến, số ngày, chi phí/người | F-M10-01 | Khách | Must | MVP | [DEC: Q3] [DEC: D-MVP-slice] |
 | FR-27 | Cho phép chủ chuyến xoá chuyến (xoá kèm bình luận, tắt link) | F-M7-01 | Chủ chuyến | Must | MVP | [INF: from prior-screens S07 menu] |
 | FR-28 | Hiển thị số lượt tạo lịch AI còn lại trong ngày trước khi gửi yêu cầu | F-M3-02 | Người dùng | Must | MVP | [INF: from prior-screens S05] + BR-04 |
 | — | Chi phí theo hạng mục | F-M6-01 | — | Won't | Sau MVP | [DEC: D0.3 (sửa)] |
@@ -105,7 +105,7 @@ Nền tảng: website responsive **mobile-first**, không app riêng [DEC: D7 (s
 | BR-01 | Chuyến dài 1–7 ngày; ngày đi ≥ hôm nay (giờ Việt Nam); số người 1–20, mặc định 2 | FR-08 | [INF: from prior-screens S05] |
 | BR-02 | Chi phí/người của một điểm lấy từ giá tham khảo của POI theo mức ngân sách: Tiết kiệm = `priceMin`, Trung bình = trung bình cộng, Cao cấp = `priceMax`. Tổng chuyến = Σ chi phí/người của các điểm × số người. Chi phí/người của chuyến = tổng ÷ số người, làm tròn **lên** bội số 1.000 ₫ | FR-14 | [DEC: Q1] chia đều; cách lấy giá và làm tròn `[PROP]` |
 | BR-03 | Điểm "AI đề xuất – chưa xác minh" không có giá; tính 0 ₫ và hiện "Chưa có giá" | FR-09, FR-14 | `[PROP]`, theo [DEC: D5] |
-| BR-04 | Người dùng gói miễn phí có **10 lượt AI/ngày**, đặt lại lúc 00:00 giờ Việt Nam. Mỗi lần tạo chuyến, tạo lại chuyến hoặc tạo lại một ngày tính 1 lượt. Lỗi do hệ thống (AI lỗi, quá thời gian) không trừ lượt | FR-09, FR-11, FR-12, FR-28 | [INF: from prior-screens S05 "x/10" + 05-blueprint "5–10"] `[PROP]`; PG-3; ranh giới gói: G-7 |
+| BR-04 | Người dùng gói miễn phí có **10 lượt AI/ngày**, đặt lại lúc 00:00 giờ Việt Nam. Mỗi lần tạo chuyến, tạo lại chuyến hoặc tạo lại một ngày tính 1 lượt. Lỗi do hệ thống (AI lỗi, quá thời gian) không trừ lượt | FR-09, FR-11, FR-12, FR-28 | [DEC: D-AI-quota]; ranh giới Premium: G-7 |
 | BR-05 | AI chỉ được chọn POI trong danh sách ứng viên; được đề xuất **tối đa 2 điểm ngoài danh sách mỗi ngày**, các điểm này mang nhãn chưa xác minh | FR-09 | [DEC: D5]; số 2 là `[PROP]` |
 | BR-06 | Nhịp độ: Thư thả 2–3 điểm/ngày, Vừa phải 4–5, Dày đặc 6–8 | FR-08, FR-09 | [INF: from prior-screens S05]; trần 8 là `[PROP]` |
 | BR-07 | Chuyến `draft` không được mở trong 7 ngày thì bị xoá tự động | FR-13 | [INF: from prior-ux-flows F1] |
@@ -151,7 +151,7 @@ Nền tảng: website responsive **mobile-first**, không app riêng [DEC: D7 (s
 | Mâu thuẫn | Xử lý |
 |---|---|
 | D7 trong `prior-research` (desktop-first) và `D7 (sửa lần 2)` (mobile-first) | Mục ghi sau thắng: mobile-first |
-| `D0.3 (sửa)` xếp M6, M10 sau MVP; `06-journey-features.md` (draft) đưa lát cắt F-M3-06 và F-M10-01 vào MVP | Viết FR-14, FR-25, FR-26 như MVP, gắn `⚠ PG-1` |
+| `D0.3 (sửa)` xếp M6, M10 sau MVP; `06-journey-features.md` (draft) đưa lát cắt F-M3-06 và F-M10-01 vào MVP | PO chọn giữ trong MVP: [DEC: D-MVP-slice] |
 | `prior-screens.md` (theo D0.3 cũ) ghi đánh giá trên S04 và trang chia sẻ S10 là "Sau MVP", chưa có chỗ bình luận | Theo `D0.3 (sửa)`: M4 và bình luận thuộc MVP; S10 theo PG-1. Ghi PG-2 |
 | Discovery trích `prior-research` bằng thẻ `[DOC]` trong khi README GĐ1 phân loại file đó là INF/PROP | Trong GĐ3 dùng `[INF: from prior-*]`; ghi vào "Báo lại cho giai đoạn trước" |
 
@@ -160,7 +160,7 @@ Nền tảng: website responsive **mobile-first**, không app riêng [DEC: D7 (s
 | ID | Giả định | Nếu sai thì | Cách kiểm chứng |
 |---|---|---|---|
 | A-P1 | Màn hình trong `prior-screens.md` gần đúng với đầu ra GĐ2 sau này | Sửa US và AC theo màn mới | Chạy `trekmate-design`, đối chiếu |
-| A-P2 | 10 lượt AI/ngày đủ cho một người lên một chuyến | Nới hạn hoặc giảm số lần tạo lại | Đếm `aiUsage` khi thử với nhóm |
+| A-P2 | 10 lượt AI/ngày [DEC: D-AI-quota] đủ cho một người lên một chuyến | Đề xuất PO nới hạn | Đếm `aiUsage` khi thử với nhóm |
 | A-4 | (kế thừa GĐ1) Bình luận phải đăng nhập | Đổi Rules và FR-23 | Trả lời G-6 |
 
 ## Bàn giao

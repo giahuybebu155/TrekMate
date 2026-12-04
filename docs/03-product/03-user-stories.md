@@ -11,7 +11,7 @@ updated: 2026-12-04
 - 27 story trong 9 epic (EP-0 nền tảng + 8 epic theo module), tổng 112 điểm `[PROP]`.
 - Mọi FR MVP có ít nhất một story; mọi màn MVP trong `prior-screens.md` có story. Màn hình đều là `⚠ màn hình tạm` cho tới khi GĐ2 có đầu ra (PG-2).
 - Chữ người dùng thấy lấy từ `prior-screens.md` / `prior-DESIGN.md` khi có; còn lại ghi `[chữ: chờ GĐ2]`.
-- Story bình luận dùng giả định A-4 (G-6); story chia sẻ và chi phí/người chờ PG-1 nhưng vẫn Ready để không chặn sprint.
+- Story bình luận dùng giả định A-4 (G-6); chi phí/người và link chia sẻ thuộc MVP theo [DEC: D-MVP-slice].
 
 ## Tổng quan
 
@@ -31,7 +31,7 @@ updated: 2026-12-04
 | US-12 | Xem chi tiết địa điểm | EP-M2 | FR-07 | S04 | Should | 3 | SP-4 | Ready |
 | US-13 | Nhập tiêu chí chuyến và xem lượt còn lại | EP-M3 | FR-08, FR-28 | S01, S05 | Must | 3 | SP-2 | Ready |
 | US-14 | Sinh lịch AI từ POI đã kiểm duyệt | EP-M3 | FR-09, FR-13 | S06, S07 | Must | 8 | SP-2 | Ready |
-| US-15 | Xem lịch theo ngày với chi phí/người | EP-M3 | FR-10, FR-14 | S07 | Must | 5 | SP-2 | Ready, ⚠ PG-1 |
+| US-15 | Xem lịch theo ngày với chi phí/người | EP-M3 | FR-10, FR-14 | S07 | Must | 5 | SP-2 | Ready |
 | US-16 | Tạo lại riêng một ngày | EP-M3 | FR-11 | S07 | Should | 5 | SP-3 | Ready |
 | US-17 | Tạo lại cả chuyến | EP-M3 | FR-12 | S07 | Should | 2 | SP-3 | Ready |
 | US-18 | Lưu chuyến | EP-M3 | FR-13 | S07 | Must | 3 | SP-2 | Ready |
@@ -39,8 +39,8 @@ updated: 2026-12-04
 | US-20 | Sửa lịch | EP-M7 | FR-21, FR-14 | S08 | Must | 8 | SP-3 | Ready |
 | US-21 | Thêm địa điểm từ trang chi tiết vào chuyến | EP-M7 | FR-22 | S04 | Should | 3 | SP-4 | Ready |
 | US-22 | Bình luận dưới chuyến | EP-M7 | FR-23, FR-24 | S07, S10 | Should | 5 | SP-5 | Ready, chờ G-6 |
-| US-23 | Bật link chỉ xem và chia sẻ | EP-M10 | FR-25 | S07 | Must | 3 | SP-4 | Ready, ⚠ PG-1 |
-| US-24 | Xem chuyến qua link, có thẻ xem trước | EP-M10 | FR-26 | S10 | Must | 5 | SP-4 | Ready, ⚠ PG-1 |
+| US-23 | Bật link chỉ xem và chia sẻ | EP-M10 | FR-25 | S07 | Must | 3 | SP-4 | Ready |
+| US-24 | Xem chuyến qua link, có thẻ xem trước | EP-M10 | FR-26 | S10 | Must | 5 | SP-4 | Ready |
 | US-25 | Xem đánh giá địa điểm | EP-M4 | FR-15 | S04 | Should | 2 | SP-5 | Ready |
 | US-26 | Viết, sửa, xoá đánh giá | EP-M4 | FR-16 | S04 | Should | 5 | SP-5 | Ready |
 | US-27 | Kiểm tra NFR và chuẩn bị demo | EP-0 | NFR-01…05, NFR-09, NFR-13 | — | Must | 5 | SP-5 | Ready |
@@ -274,7 +274,7 @@ updated: 2026-12-04
 
 ### US-15: Xem lịch theo ngày với chi phí/người
 **Là** Minh (P1), **tôi muốn** thấy lịch từng ngày và mỗi người phải góp bao nhiêu, **để** cả nhóm đồng ý đi (JTBD-2, PAIN-2).
-- **Truy vết:** FR-10, FR-14 · UC-02 bước 8 · F-M3-03, F-M3-06 · [DEC: Q1] · ⚠ PG-1
+- **Truy vết:** FR-10, FR-14 · UC-02 bước 8 · F-M3-03, F-M3-06 · [DEC: Q1] · [DEC: D-MVP-slice]
 - **Màn hình:** S07 `/trips/:tripId` (tab Lịch trình, Chi phí; bản đồ: Sau MVP) ⚠ tạm
 - **Dữ liệu:** đọc `trips/{tripId}`
 - **Phụ thuộc:** US-14 · **Điểm:** 5
@@ -399,7 +399,7 @@ updated: 2026-12-04
 
 ### US-23: Bật link chỉ xem và chia sẻ
 **Là** Minh (P1), **tôi muốn** bật link chỉ xem và gửi vào Zalo, **để** bạn chưa có tài khoản cũng xem được (JTBD-3, GAIN-1).
-- **Truy vết:** FR-25 · UC-09 · F-M10-01 · [DEC: Q3] · ⚠ PG-1
+- **Truy vết:** FR-25 · UC-09 · F-M10-01 · [DEC: Q3] · [DEC: D-MVP-slice]
 - **Màn hình:** S07 (nút Chia sẻ) ⚠ tạm
 - **Function:** `setTripSharing`
 - **Phụ thuộc:** US-18 · **Điểm:** 3
@@ -414,8 +414,8 @@ updated: 2026-12-04
 
 ### US-24: Xem chuyến qua link, có thẻ xem trước
 **Là** một người bạn chưa có tài khoản, **tôi muốn** mở link và hiểu lịch ngay, **để** không phải đăng ký (JTBD-3).
-- **Truy vết:** FR-26 · UC-09 bước 4 · F-M10-01 · ⚠ PG-1
-- **Màn hình:** S10 `/s/:shareId` (prior ghi "Sau MVP", PG-1/PG-2) ⚠ tạm
+- **Truy vết:** FR-26 · UC-09 bước 4 · F-M10-01 · [DEC: D-MVP-slice]
+- **Màn hình:** S10 `/s/:shareId` (prior ghi "Sau MVP", nay MVP theo [DEC: D-MVP-slice]; PG-2) ⚠ tạm
 - **Function:** `getSharedTrip`, `shareOgPage`
 - **Phụ thuộc:** US-23 · **Điểm:** 5
 

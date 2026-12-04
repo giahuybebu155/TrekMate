@@ -32,3 +32,5 @@ note: Ghi lại câu trả lời của PO. Câu trả lời nào trở thành qu
 | 16/11/2026 | Comment (G-6) | Cả hai, đều trong MVP: (1) M4 Đánh giá địa điểm (sao + nhận xét) như báo cáo; (2) comment dưới mỗi chuyến đi. |
 | 16/11/2026 | Nền tảng (sửa D7) | Website responsive, thiết kế mobile-first; không chuyển sang desktop-first. Không làm app riêng. |
 | 16/11/2026 | Giai đoạn 2 | Prototype là file HTML/React trong repo; elicitation và synthesis-contract dùng chung cho mọi giai đoạn; bản nháp design cũ đưa vào sources. |
+| 04/12/2026 | PG-1: giữ lát cắt chi phí/người và link chia sẻ trong MVP? | Đồng ý giữ cả hai trong MVP và ghi vào decision-log (trả lời "oke" cho đề xuất). |
+| 04/12/2026 | PG-3: 10 lượt AI/ngày, tạo lại một ngày tính 1 lượt? | Đồng ý (trả lời "OK" cho đề xuất). |

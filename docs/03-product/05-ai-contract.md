@@ -177,7 +177,7 @@ Lượt chỉ bị trừ **sau khi** ghi chuyến thành công, trong cùng tran
 
 ## 7. Chi phí và cache
 
-- **Rate limit:** `aiUsage/{uid}_{yyyyMMdd}`, ngày theo `Asia/Ho_Chi_Minh`, trần 10 (BR-04, chờ PG-3). Kiểm tra trước khi gọi, tăng sau khi thành công.
+- **Rate limit:** `aiUsage/{uid}_{yyyyMMdd}`, ngày theo `Asia/Ho_Chi_Minh`, trần 10 (BR-04, [DEC: D-AI-quota]). Kiểm tra trước khi gọi, tăng sau khi thành công.
 - **Cache:** khoá = sha256 của `TripRequest` chuẩn hoá (sắp xếp mảng, bỏ `note` rỗng) + `candidateVersion` + `promptVersion` + tác vụ (+ ngày và `excludePoiIds` cho `regenerate-day`). Sống 24 giờ `[PROP]`. Cache không áp dụng cho "Tạo lại" vì người dùng muốn kết quả khác: tạo lại luôn gọi AI.
 - **Log:** mỗi lần gọi một `aiLogs` (kiểu trong `04-data-model.md`). Không ghi prompt đầy đủ, không ghi `note`.
 - **Ngân sách:** budget alert Google Cloud (NFR-08); A01 hiện tổng lượt AI hôm nay.

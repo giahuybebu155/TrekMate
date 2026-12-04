@@ -12,11 +12,11 @@ Trong Claude Code, tại thư mục repo:
 
 | Chủ đề | File | Trạng thái | Mức tin cậy chính | Khoảng trống lớn nhất |
 |---|---|---|---|---|
-| PRD | `01-prd.md` | draft | trung bình | PG-1 (M6/M10 lát cắt chưa có DEC) |
+| PRD | `01-prd.md` | draft | trung bình | PG-5 (link hiện bản mới nhất) |
 | Use Cases | `02-use-cases.md` | draft | trung bình | PG-2 (luồng tạm) |
 | User Stories | `03-user-stories.md` | draft | trung bình | PG-2 (màn hình tạm), G-6 |
 | Data Model | `04-data-model.md` | draft | trung bình | PG-4 (bản chép POI trong chuyến) |
-| AI Contract | `05-ai-contract.md` | draft | trung bình | PG-3 (hạn lượt), A-AI1 (p95) |
+| AI Contract | `05-ai-contract.md` | draft | trung bình | A-AI1 (p95 ≤ 15 giây chưa đo) |
 | Functions | `06-functions.md` | draft | trung bình | A-F2 (thẻ OG trên Zalo) |
 | Backlog | `07-backlog.md` | draft | thấp (tiến độ) | Năng lực và ngày bắt đầu `[TBD]`; MVP chưa duyệt |
 
@@ -52,7 +52,7 @@ Skill cập nhật sau mỗi lần chạy. Ô trống là lỗi cần sửa ho�
 | F-M3-03 | FR-10 | US-15 | S07 | SP-2 |
 | F-M3-04 | FR-11, FR-12 | US-16, US-17 | S07 | SP-3 |
 | F-M3-05 | FR-13 | US-14, US-18 | S07 | SP-2 |
-| F-M3-06 ⚠ PG-1 | FR-14 | US-15, US-20 | S07, S08 | SP-2, SP-3 |
+| F-M3-06 | FR-14 | US-15, US-20 | S07, S08 | SP-2, SP-3 |
 | F-M4-01 | FR-15 | US-25 | S04 | SP-5 |
 | F-M4-02 | FR-16 | US-26 | S04 | SP-5 |
 | F-M5-01 | FR-17, FR-18 | US-03, US-08, US-09 | A01, A02, A03, A04 | SP-0, SP-1 |
@@ -60,7 +60,7 @@ Skill cập nhật sau mỗi lần chạy. Ô trống là lỗi cần sửa ho�
 | F-M7-01 | FR-20, FR-27 | US-19 | S09 | SP-3 |
 | F-M7-02 | FR-21, FR-22 | US-20, US-21 | S08, S04 | SP-3, SP-4 |
 | F-M7-03 | FR-23, FR-24 | US-22 | S07, S10 (khối bình luận chưa có màn, PG-2) | SP-5 |
-| F-M10-01 ⚠ PG-1 | FR-25, FR-26 | US-23, US-24 | S07, S10 | SP-4 |
+| F-M10-01 | FR-25, FR-26 | US-23, US-24 | S07, S10 | SP-4 |
 | NFR (KPI-3…7) | NFR-01…NFR-13 | US-01, US-02, US-27 | — | SP-0, SP-5 |
 
 Đối chiếu V1 (04/12/2026): mọi F Must/Should MVP có FR; mọi FR có US; mọi màn MVP trong `prior-screens.md` có US; mọi collection có US dùng và có dòng trong ma trận quyền; mọi US nằm trong đúng một sprint; không phụ thuộc nào bị đảo thứ tự.

@@ -24,7 +24,7 @@ updated: 2026-12-04
 | UC-06 | Khám phá địa điểm và thêm vào chuyến | Khách, Người dùng | FR-06, FR-07, FR-22 | F3 | S03, S04 | MVP |
 | UC-07 | Đánh giá địa điểm | Người dùng | FR-15, FR-16 | J2 | S04 | MVP |
 | UC-08 | Bình luận dưới chuyến | Người dùng | FR-23, FR-24 | J1 | S07, S10 | MVP |
-| UC-09 | Chia sẻ chuyến bằng link chỉ xem | Chủ chuyến, Khách | FR-25, FR-26 | F7 | S07, S10 | MVP ⚠ PG-1 |
+| UC-09 | Chia sẻ chuyến bằng link chỉ xem | Chủ chuyến, Khách | FR-25, FR-26 | F7 | S07, S10 | MVP |
 | UC-10 | Admin quản lý điểm đến và POI | Admin | FR-17, FR-18, FR-19 | F5 | A02, A03, A04 | MVP |
 | UC-11 | Admin khoá/mở khoá người dùng | Admin | FR-05 | F6 | A05 | MVP |
 
@@ -191,7 +191,7 @@ flowchart LR
 - **Luồng thay thế:** 1a. Chủ chuyến tắt link → `setTripSharing(tripId, false)` → link trả "không còn khả dụng" ngay (BR-12). 3a. Trình duyệt không hỗ trợ Web Share → sao chép link.
 - **Ngoại lệ:** E1. `shareId` không tồn tại hoặc đã tắt → S10 "Liên kết này không còn khả dụng." `[chữ: chờ GĐ2]`. E2. Chuyến `draft` → không cho bật link, nhắc "Lưu chuyến đi trước khi chia sẻ." `[PROP]`.
 - **Hậu điều kiện:** mỗi lần mở tăng `shares.openCount`; lần đầu ghi `firstOpenedAt` (KPI-1).
-- **Quy tắc:** BR-12. ⚠ PG-1.
+- **Quy tắc:** BR-12. [DEC: D-MVP-slice].
 
 ## UC-10: Admin quản lý điểm đến và POI
 - **Tác nhân:** Admin; phụ: Google Places.

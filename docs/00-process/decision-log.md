@@ -14,3 +14,5 @@
 | D0.3 (sửa) | 16/11/2026 | MVP gồm M1, M2, M3, **M4**, M5, M7 và tính năng **comment dưới chuyến đi**; sau MVP: M6, M8, M9, M10, M11 | Theo yêu cầu PO; M4 có trong báo cáo, comment chuyến đi là tính năng mới | PO ✅ |
 | D7 (sửa lần 2) | 16/11/2026 | Website responsive, thiết kế **mobile-first**; không desktop-first; không làm app riêng | Theo yêu cầu PO; thay D7 (sửa) ngày 14/11 | PO ✅ |
 | D-GĐ2 | 16/11/2026 | Prototype là file HTML/React trong repo; elicitation và synthesis-contract dùng chung tại `.claude/skills/_shared/`; bản nháp design cũ làm nguồn | Theo khuyến nghị, PO đồng ý | PO ✅ |
+| D-MVP-slice | 04/12/2026 | MVP gồm hai lát cắt: **chi phí/người chia đều** (F-M3-06, thuộc M6) và **link chỉ xem + Web Share + OG** (F-M10-01, thuộc M10). Phần còn lại của M6, M10 vẫn sau MVP | Trả lời PG-1 (GĐ3); JTBD-2, JTBD-3 và North Star KPI-1 cần hai lát cắt này | PO ✅ |
+| D-AI-quota | 04/12/2026 | Gói miễn phí: **10 lượt AI/ngày**, đặt lại 00:00 giờ Việt Nam; tạo chuyến, tạo lại chuyến, tạo lại một ngày mỗi lần tính 1 lượt; lỗi do hệ thống không trừ lượt | Trả lời PG-3 (GĐ3); bảo vệ quota Gemini (R2). Ranh giới Premium vẫn chờ G-7 | PO ✅ |
