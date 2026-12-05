@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chỉnh sửa lịch trình (S08) · Prototype TrekMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js"></script>
+</head>
+<body>
+<main id="main" class="page page--reading stack">
+  <div class="row between"><h1 class="t-h1">Chỉnh sửa lịch trình</h1><span id="cost"></span></div>
+  <p class="t-body muted">Dùng nút lên, xuống để đổi thứ tự. Bản thật có thêm kéo thả và "Chuyển sang ngày…", "Đổi giờ".</p>
+  <div id="err"></div>
+  <div id="days"></div>
+</main>
+<div class="actionbar"><button class="btn btn--ghost" id="cancel">Huỷ</button><button class="btn btn--primary" id="save">Lưu thay đổi</button></div>
+<script>
+P.chrome({ bottomnav: false, states: ['default', 'save-error', 'invalid-time', 'offline'] });
+P.$('.topbar__cta').hidden = true;
+const s = P.state();
+if (s === 'invalid-time') { P.trip.plan[0].items[1].t = '10:00–09:30'; }
+P.onChange = () => P.renderCost(P.$('#cost'), 'compact');
+P.renderDays(P.$('#days'), { mode: 'edit' });
+P.onChange();
+if (s === 'invalid-time') P.$('#err').innerHTML = '<p class="alert alert--error" role="alert">[Quán cà phê 2]: Giờ kết thúc phải sau giờ bắt đầu.</p>';
+if (s === 'offline') P.$('#save').disabled = true;
+P.$('#save').onclick = () => {
+  if (s === 'invalid-time') return P.toast('Sửa giờ không hợp lệ trước khi lưu.');
+  if (s === 'save-error') return P.toast('Không lưu được thay đổi. Vui lòng thử lại.');
+  location.href = 'S07-trip.html?status=saved&toast=edited';
+};
+P.$('#cancel').onclick = async () => {
+  if (!P.dirty) return (location.href = 'S07-trip.html?status=saved');
+  const ok = await P.confirm({ title: 'Bỏ các thay đổi?', body: 'Những gì bạn vừa sửa sẽ không được lưu.', ok: 'Bỏ thay đổi', cancel: 'Tiếp tục sửa', destructive: true });
+  if (ok) location.href = 'S07-trip.html?status=saved';
+};
+window.addEventListener('beforeunload', (e) => { if (P.dirty && !P.leaving) { e.preventDefault(); e.returnValue = ''; } });
+P.$$('a[href]').forEach((a) => a.addEventListener('click', () => (P.leaving = !P.dirty)));
+</script>
+</body>
+</html>

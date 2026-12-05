@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trang chủ (S01) · Prototype TrekMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js"></script>
+</head>
+<body>
+<main id="main" class="page stack">
+  <section class="card card--flush">
+    <div class="ph ph--hero" style="text-align:left"><div class="stack-sm" style="padding:var(--space-6)">
+      <p class="t-caption">[Ảnh hero: phong cảnh điểm đến, tỷ lệ 4:5 trên điện thoại, 16:9 từ tablet]</p>
+      <h1 class="t-display">Lên lịch du lịch cho cả nhóm trong vài phút</h1>
+      <p>Lịch theo ngày từ địa điểm đã xác minh, kèm chi phí mỗi người.</p>
+    </div></div>
+    <form class="stack" style="padding:var(--space-4)" action="S05-trip-new.html" id="quick" novalidate>
+      <div class="field"><label for="dest">Điểm đến</label>
+        <select id="dest" name="dest" class="input" aria-describedby="dest-e"><option value="">Chọn điểm đến</option><option>[Hội An]</option><option>[Đà Lạt]</option><option>[Sa Pa]</option></select>
+        <span class="field__error" id="dest-e" hidden>Chọn điểm đến để tiếp tục.</span></div>
+      <div class="field"><span class="t-label" id="days-l">Số ngày</span>
+        <div class="stepper" role="group" aria-labelledby="days-l"><button type="button" class="icon-btn" aria-label="Giảm số ngày" data-d="-1">−</button><output id="days" class="num">3</output><button type="button" class="icon-btn" aria-label="Tăng số ngày" data-d="1">+</button></div>
+        <span class="field__hint">Từ 1 đến 7 ngày</span></div>
+      <button class="btn btn--accent btn--lg btn--block" type="submit">Tạo lịch trình</button>
+    </form>
+  </section>
+
+  <section class="stack" aria-labelledby="h-dest">
+    <h2 class="t-h2" id="h-dest">Điểm đến nổi bật</h2>
+    <div id="dests" class="hscroll"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="h-how">
+    <h2 class="t-h2" id="h-how">Cách TrekMate hoạt động</h2>
+    <ol class="grid grid--3" style="padding-left:var(--space-5)">
+      <li><strong>Nhập nhu cầu</strong><p class="muted t-body">Điểm đến, ngày, số người, ngân sách, sở thích.</p></li>
+      <li><strong>AI đề xuất từ địa điểm đã xác minh</strong><p class="muted t-body">Điểm nào chưa xác minh đều có nhãn.</p></li>
+      <li><strong>Chỉnh và gửi nhóm</strong><p class="muted t-body">Sửa lịch, xem tiền mỗi người, gửi link vào Zalo.</p></li>
+    </ol>
+  </section>
+
+  <section class="stack" aria-labelledby="h-recent">
+    <div class="row between"><h2 class="t-h2" id="h-recent">Chuyến đi gần đây</h2><a href="S09-trips.html">Xem tất cả</a></div>
+    <a class="card stack-sm" href="S07-trip.html?status=saved"><strong>[Hội An cuối năm]</strong><span class="t-body muted num">[21–23/12/2026] · 3 ngày · 5 người</span><span id="recentcost"></span></a>
+  </section>
+</main>
+<script>
+P.chrome({ active: '', guest: P.param('guest') === '1', states: ['default', 'loading', 'error', 'offline'] });
+P.oneAccent();
+const d = P.$('#dests'), s = P.state();
+d.innerHTML = s === 'loading' ? P.skeleton(4)
+  : s === 'error' ? '<p class="muted">Không tải được điểm đến. Bạn vẫn có thể tạo lịch ở ô phía trên.</p>'
+  : ['[Hội An]', '[Đà Lạt]', '[Sa Pa]', '[Phú Quốc]'].map((n) => `<a class="card card--flush" href="#" title="S03 chưa dựng trong V1"><div class="ph">[Ảnh ${n}, 4:3]</div><div style="padding:var(--space-3)"><h3 class="t-h3">${n}</h3><p class="t-caption muted">[x] địa điểm</p></div></a>`).join('');
+P.renderCost(P.$('#recentcost'), 'compact');
+let days = 3; P.$$('[data-d]').forEach((b) => b.onclick = () => { days = Math.min(7, Math.max(1, days + +b.dataset.d)); P.$('#days').textContent = days; });
+P.$('#quick').onsubmit = (e) => {
+  e.preventDefault();
+  const v = P.$('#dest').value, err = P.$('#dest-e');
+  err.hidden = !!v; P.$('#dest').setAttribute('aria-invalid', !v);
+  if (!v) return P.$('#dest').focus();
+  const next = `S05-trip-new.html?dest=${encodeURIComponent(v)}&days=${days}`;
+  location.href = P.param('guest') === '1' ? `S02-login.html?next=${encodeURIComponent(next)}` : next;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trang chia sẻ (S10) · Prototype TrekMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js"></script>
+</head>
+<body>
+<div class="alert alert--info" style="border-radius:0;text-align:center"><a href="S01-home.html?guest=1">Tạo chuyến đi của riêng bạn với TrekMate</a></div>
+<main id="main" class="page stack">
+  <div id="content" class="stack"></div>
+</main>
+<script>
+const s = P.state(), T = P.trip;
+const guest = P.param('guest', '1') === '1' && s !== 'link-off-while-viewing';
+P.chrome({ bottomnav: false, guest, states: ['default', 'loading', 'empty', 'link-off', 'link-off-while-viewing'] });
+P.$('.topbar__nav').hidden = true;
+const c = P.$('#content');
+if (s === 'loading') c.innerHTML = P.skeleton(1) + P.skeleton(3);
+else if (s === 'link-off') c.innerHTML = P.error('Liên kết này không còn khả dụng.', 'Chủ chuyến đã tắt link hoặc đã xoá chuyến đi.', 'Về trang chủ').replace('?state=default', 'S01-home.html?guest=1');
+else {
+  c.innerHTML = `
+  <section class="card card--flush"><div class="ph ph--hero ph--banner"><div class="stack-sm" style="padding:var(--space-4)">
+    <p class="t-caption">[Ảnh điểm đến ${T.dest}]</p>
+    <h1 class="t-h1">${T.title}</h1>
+    <p class="t-body num">${T.dates} · ${T.days} ngày · ${T.people} người</p>
+    <p class="t-body">Tạo bởi ${T.owner} · <span id="cc"></span></p>
+  </div></div></section>
+  <p class="ainotice">${P.icon('sparkles')}<span>Lịch trình do AI đề xuất. Hãy kiểm tra giờ mở cửa trước khi đi.</span></p>
+  <div class="tabs tabs--mobile-only" role="tablist" aria-label="Nội dung chuyến đi">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Lịch trình</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Chi phí</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Bình luận (${s === 'empty' ? 0 : T.comments.length})</button>
+  </div>
+  <div class="split">
+    <div role="tabpanel" id="p1" aria-labelledby="t1"></div>
+    <div class="side stack">
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden></div>
+    </div>
+  </div>
+  <p class="t-caption muted">Prototype: thêm <code>?guest=0</code> để xem như người đã đăng nhập (viết được bình luận).</p>`;
+  P.tabs(P.$('.tabs'));
+  P.renderCost(P.$('#cc'), 'compact');
+  P.renderDays(P.$('#p1'), { mode: 'readonly' });
+  P.renderCost(P.$('#p2'));
+  P.renderComments(P.$('#p3'), guest ? 'guest' : 'viewer');
+}
+</script>
+</body>
+</html>

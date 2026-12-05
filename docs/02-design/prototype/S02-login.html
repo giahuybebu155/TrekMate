@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đăng nhập (S02) · Prototype TrekMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js"></script>
+</head>
+<body>
+<main id="main" class="page page--reading">
+  <div class="card stack" style="max-width:400px;margin:0 auto">
+    <h1 class="t-h1" id="title">Đăng nhập</h1>
+    <button class="btn btn--secondary btn--block" id="google" type="button">Tiếp tục với Google</button>
+    <p class="muted t-caption" style="text-align:center">hoặc</p>
+    <div class="alert alert--error" id="formerr" role="alert" hidden></div>
+    <form class="stack" id="f" novalidate>
+      <div class="field" data-mode="register"><label for="name">Họ tên</label><input id="name" class="input" autocomplete="name"></div>
+      <div class="field"><label for="email">Email</label><input id="email" class="input" type="email" autocomplete="email" aria-describedby="email-e"><span class="field__error" id="email-e" hidden></span></div>
+      <div class="field" data-mode="login register"><label for="pw">Mật khẩu</label>
+        <div class="row" style="flex-wrap:nowrap"><input id="pw" class="input" type="password" autocomplete="current-password" aria-describedby="pw-e"><button type="button" class="btn btn--ghost btn--sm" id="showpw" aria-label="Hiện mật khẩu">Hiện</button></div>
+        <span class="field__error" id="pw-e" hidden></span></div>
+      <div class="field" data-mode="register"><label for="pw2">Nhập lại mật khẩu</label><input id="pw2" class="input" type="password" aria-describedby="pw2-e"><span class="field__error" id="pw2-e" hidden></span></div>
+      <label class="row t-body" data-mode="register"><input type="checkbox" id="terms"> Tôi đồng ý với Điều khoản sử dụng</label>
+      <button class="btn btn--primary btn--block" type="submit" id="submit">Đăng nhập</button>
+    </form>
+    <p class="t-body" id="links"></p>
+    <p class="t-caption muted">Gợi ý thử: email <code>khoa@vd.vn</code> → tài khoản bị khoá; <code>trung@vd.vn</code> khi đăng ký → email đã có; mật khẩu sai bất kỳ khác <code>Trek2026</code>.</p>
+  </div>
+</main>
+<script>
+P.chrome({ bottomnav: false, guest: true, states: ['default', 'offline'] });
+const mode = P.param('mode', 'login');
+const T = { login: ['Đăng nhập', 'Đăng nhập', '<a href="?mode=forgot">Quên mật khẩu?</a> · <a href="?mode=register">Chưa có tài khoản? Đăng ký</a>'],
+  register: ['Tạo tài khoản', 'Tạo tài khoản', '<a href="?mode=login">Đã có tài khoản? Đăng nhập</a>'],
+  forgot: ['Đặt lại mật khẩu', 'Gửi link đặt lại', '<a href="?mode=login">Quay lại đăng nhập</a>'] }[mode];
+P.$('#title').textContent = T[0]; P.$('#submit').textContent = T[1]; P.$('#links').innerHTML = T[2];
+P.$$('[data-mode]').forEach((el) => (el.hidden = !el.dataset.mode.split(' ').includes(mode)));
+if (mode !== 'login' && mode !== 'register') P.$('[data-mode="login register"]').hidden = true;
+if (mode === 'forgot') { P.$('#google').hidden = true; P.$('.muted.t-caption').hidden = true; }
+P.$('#showpw').onclick = (e) => { const i = P.$('#pw'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; e.target.textContent = on ? 'Ẩn' : 'Hiện'; e.target.setAttribute('aria-label', on ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); };
+const next = P.param('next', 'S01-home.html');
+P.$('#google').onclick = () => (location.href = next);
+const setErr = (id, msg) => { const e = P.$('#' + id + '-e'); e.hidden = !msg; e.textContent = msg || ''; P.$('#' + id).setAttribute('aria-invalid', !!msg); return !!msg; };
+P.$('#f').onsubmit = (e) => {
+  e.preventDefault();
+  const fe = P.$('#formerr'); fe.hidden = true;
+  if (P.state() === 'offline') { fe.hidden = false; fe.textContent = 'Không kết nối được. Kiểm tra mạng rồi thử lại.'; return; }
+  const em = P.$('#email').value.trim(), pw = P.$('#pw').value;
+  let bad = setErr('email', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? '' : 'Email chưa đúng định dạng.');
+  if (mode === 'forgot') { if (!bad) { fe.className = 'alert alert--info'; fe.hidden = false; fe.textContent = 'Nếu email này có tài khoản, chúng tôi đã gửi link đặt lại mật khẩu. Hãy kiểm tra hộp thư.'; } return; }
+  if (mode === 'register') {
+    bad = setErr('pw', /^(?=.*[A-Za-zÀ-ỹ])(?=.*\d).{8,}$/.test(pw) ? '' : 'Mật khẩu cần ít nhất 8 ký tự, gồm cả chữ và số.') || bad;
+    bad = setErr('pw2', P.$('#pw2').value === pw ? '' : 'Mật khẩu nhập lại chưa khớp.') || bad;
+    if (!P.$('#terms').checked) { fe.hidden = false; fe.textContent = 'Hãy đồng ý với Điều khoản sử dụng để tạo tài khoản.'; bad = true; }
+    if (bad) return;
+    if (em === 'trung@vd.vn') { fe.hidden = false; fe.textContent = 'Email này đã được dùng. Hãy đăng nhập.'; return; }
+    location.href = next; return;
+  }
+  if (bad) return;
+  if (em === 'khoa@vd.vn') { fe.hidden = false; fe.textContent = 'Tài khoản của bạn đã bị tạm khoá. Liên hệ hỗ trợ.'; return; }
+  if (pw !== 'Trek2026') { fe.hidden = false; fe.textContent = 'Email hoặc mật khẩu không đúng.'; return; }
+  location.href = next;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mục lục · Prototype TrekMate</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<main class="page page--reading stack">
+  <h1 class="t-h1">Prototype TrekMate · GĐ2 V1</h1>
+  <p class="muted">Bản giao diện chạy được với dữ liệu giả (đặt trong [ngoặc vuông]). Không gọi Firebase, Gemini hay Google Maps. Thiết kế ở 375 px; mở bằng điện thoại hoặc thu nhỏ cửa sổ. Thanh "Prototype · trạng thái" ở góc phải để xem loading, empty, error…</p>
+
+  <section class="card stack">
+    <h2 class="t-h2">Luồng đi được</h2>
+    <ol class="stack-sm">
+      <li><strong>FL1 Tạo chuyến bằng AI:</strong> <a href="S01-home.html?guest=1">S01 (khách)</a> → S02 → S05 → S06 → S07 Bản nháp → Lưu chuyến đi</li>
+      <li><strong>FL4 Chỉnh sửa:</strong> <a href="S07-trip.html?status=saved">S07</a> → Chỉnh sửa → S08 → Lưu thay đổi</li>
+      <li><strong>FL7 Chia sẻ:</strong> <a href="S07-trip.html?status=saved">S07 Đã lưu</a> → Chia sẻ → bật link → <a href="S10-share.html">S10</a></li>
+      <li><strong>FL8 Bình luận:</strong> <a href="S10-share.html">S10 khách</a> (nút đăng nhập) · <a href="S10-share.html?guest=0">S10 đã đăng nhập</a> · <a href="S07-trip.html?status=saved">S07 chủ chuyến</a></li>
+    </ol>
+  </section>
+
+  <section class="card stack">
+    <h2 class="t-h2">Màn hình đã dựng</h2>
+    <ul class="stack-sm">
+      <li><a href="S01-home.html">S01 Trang chủ</a></li>
+      <li><a href="S02-login.html">S02 Đăng nhập</a> · <a href="S02-login.html?mode=register">Đăng ký</a> · <a href="S02-login.html?mode=forgot">Quên mật khẩu</a></li>
+      <li><a href="S05-trip-new.html">S05 Tạo chuyến đi (wizard)</a></li>
+      <li><a href="S06-generating.html">S06 Đang tạo lịch trình</a></li>
+      <li><a href="S07-trip.html">S07 Chi tiết chuyến đi</a></li>
+      <li><a href="S08-trip-edit.html">S08 Chỉnh sửa lịch trình</a></li>
+      <li><a href="S09-trips.html">S09 Chuyến đi của tôi</a></li>
+      <li><a href="S10-share.html">S10 Trang chia sẻ</a></li>
+    </ul>
+    <p class="t-body muted">Chưa dựng ở V1: S03, S04, S13, A01–A05, X01 (đặc tả đủ trong <code>04-screens.md</code>).</p>
+  </section>
+</main>
+</body>
+</html>
